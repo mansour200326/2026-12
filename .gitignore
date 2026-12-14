@@ -1,0 +1,7 @@
+NOTES.md
+**/NOTES.md
+*.pre-*
+**/*.pre-*
+DOSSIER.md
+**/DOSSIER.md
+.DS_Store
