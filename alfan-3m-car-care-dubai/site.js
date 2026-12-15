@@ -1,0 +1,1 @@
+(function(){var e=document.querySelector("[data-open]");if(e){var n=document.documentElement.lang==="ar",t=new Date(Date.now()+4*36e5).getUTCHours(),a=t>=8&&t<22;e.textContent=a?n?"\u0645\u0641\u062A\u0648\u062D \u0627\u0644\u0622\u0646":"Open now":n?"\u0645\u063A\u0644\u0642 \u0627\u0644\u0622\u0646":"Closed now",a||e.classList.add("shut"),e.hidden=!1}})();
