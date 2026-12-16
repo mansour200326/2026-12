@@ -1,0 +1,1 @@
+(function(){var a=new Date().getDay();document.querySelectorAll('.week li[data-d="'+a+'"]').forEach(function(t){t.classList.add("today"),t.classList.contains("open")||t.classList.add("closed"),t.setAttribute("aria-label",t.getAttribute("aria-label")+" (today)")})})();
