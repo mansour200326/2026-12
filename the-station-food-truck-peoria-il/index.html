@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Station Food Truck · Burgers, phillys and loaded fries around Peoria, IL (design concept)</title>
+<meta name="description" content="Design concept for The Station Food Truck, Peoria IL: the menu, where the truck stops each week and how to book it for an event.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,700;1,400;1,700&family=League+Gothic&display=swap">
+<link rel="preload" as="image" href="img/hero.webp">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<!-- All photos on this page are The Station Food Truck's own, from their public Facebook page
+     (facebook.com/Thestationfoodtruck). No stock, no generated images. -->
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="index.html" aria-label="The Station Food Truck, home"><b><small>The</small>Station</b><i>Food Truck</i></a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="services.html">Menu &amp; catering</a>
+    <a href="#stops">Station Stops</a>
+    <a href="#book">Book the truck</a>
+  </nav>
+  <a class="ring" href="tel:+13094536700"><span>Call</span>309-453-6700</a>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-label="The Station Food Truck">
+  <div class="hero-text">
+    <h1 class="split">Burgers, phillys &amp; loaded fries.</h1>
+    <div class="hero-copy">
+      <p class="lede-wide">The Station is the red food truck with the flames down the side. Family owned and operated, parked somewhere new around Peoria most days, and now booking events for 2027.</p>
+      <p class="lede-phone">Family owned, parked somewhere new around Peoria most days. Now booking 2027.</p>
+    </div>
+    <div class="callrow">
+      <a class="bigcall" href="tel:+13094536700"><span>Call the truck</span>309-453-6700</a>
+      <a class="plainlink" href="https://wa.me/13096485553">or WhatsApp 309-648-5553</a>
+    </div>
+  </div>
+  <figure class="hero-photo">
+    <div class="frame"><img src="img/hero.webp" width="1600" height="1281" alt="The Station Food Truck, red with a flame and locomotive wrap, parked for lunch service in front of a stone church in Peoria" data-hero-scene data-hero-scale="1.12" fetchpriority="high"></div>
+    <figcaption>Lunch stop at OSF in Peoria, October 2026.</figcaption>
+    <svg class="stamp" data-parallax="-14" viewBox="0 0 200 200" role="img" aria-label="Platinum winner, Food Trucks category, CommunityVotes Peoria 2026">
+      <circle cx="100" cy="100" r="98" fill="#ffe93b"/>
+      <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path id="stamp-arc" d="M100,100 m-71,0 a71,71 0 1,1 142,0 a71,71 0 1,1 -142,0" fill="none"/>
+      <text font-family="League Gothic, Arial Narrow, sans-serif" font-size="19" letter-spacing="1.1" fill="currentColor"><textPath href="#stamp-arc">COMMUNITYVOTES PEORIA 2026 ★ FOOD TRUCKS CATEGORY ★</textPath></text>
+      <text x="100" y="97" text-anchor="middle" font-family="League Gothic, Arial Narrow, sans-serif" font-size="30" fill="currentColor">PLATINUM</text>
+      <text x="100" y="122" text-anchor="middle" font-family="League Gothic, Arial Narrow, sans-serif" font-size="24" fill="currentColor">WINNER</text>
+    </svg>
+  </figure>
+</section>
+
+<!-- ticker: places the truck serves, from the service area on their Facebook About tab and their own posts -->
+<div class="marquee" aria-hidden="true"><div class="track"><span>Next stop <b>→</b> OSF Main Campus <b>→</b> Washington <b>→</b> Morton <b>→</b> Peoria Riverfront <b>→</b> Peoria Heights <b>→</b> Chillicothe <b>→</b> Pekin <b>→</b> Bartonville <b>→</b> Dunlap <b>→</b> Eureka <b>→</b></span><span>Next stop <b>→</b> OSF Main Campus <b>→</b> Washington <b>→</b> Morton <b>→</b> Peoria Riverfront <b>→</b> Peoria Heights <b>→</b> Chillicothe <b>→</b> Pekin <b>→</b> Bartonville <b>→</b> Dunlap <b>→</b> Eureka <b>→</b></span><span>Next stop <b>→</b> OSF Main Campus <b>→</b> Washington <b>→</b> Morton <b>→</b> Peoria Riverfront <b>→</b> Peoria Heights <b>→</b> Chillicothe <b>→</b> Pekin <b>→</b> Bartonville <b>→</b> Dunlap <b>→</b> Eureka <b>→</b></span><span>Next stop <b>→</b> OSF Main Campus <b>→</b> Washington <b>→</b> Morton <b>→</b> Peoria Riverfront <b>→</b> Peoria Heights <b>→</b> Chillicothe <b>→</b> Pekin <b>→</b> Bartonville <b>→</b> Dunlap <b>→</b> Eureka <b>→</b></span></div></div>
+
+<!-- THE BOARD: burgers, exactly as on their printed menu -->
+<section class="wrap" id="menu" aria-labelledby="menu-h">
+  <div class="board">
+    <div class="board-side">
+      <h2 class="split" id="menu-h">Burgers on the board</h2>
+      <span class="hilite">All baskets come with fries</span>
+      <p>Seven burgers, most of them named for the railroad. Choo Choo is our homemade sauce, the spicy one. A gluten free bun is $3.</p>
+      <figure class="imgzoom">
+        <img src="img/cheeseburger.webp" width="1283" height="974" loading="lazy" alt="Cheeseburger with lettuce, tomato and onion on a toasted bun">
+        <figcaption>The cheeseburger: lettuce, tomato and onion.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <div class="rows" data-fade-rows=".row">
+        <div class="rows-head"><span>Burger</span><span>Basket</span><span>Sandwich<br>only</span></div>
+        <div class="row"><div><h3>The Big Station Burger<span class="hot" role="img" aria-label="spicy"></span></h3><p>2 beef patties, American &amp; pepper jack cheese, bacon, lettuce, onion, tomatoes, Choo Choo &amp; thousand island</p></div><span class="p">$17</span><span class="p alt">$14</span></div>
+        <div class="row"><div><h3>Engineer Burger</h3><p>Cheese, bacon, lettuce, onion, tomatoes &amp; thousand island</p></div><span class="p">$15</span><span class="p alt">$12</span></div>
+        <div class="row"><div><h3>The Conductor Burger<span class="hot" role="img" aria-label="spicy"></span></h3><p>Lettuce, pepper jack cheese, tomato, jalapenos, onion &amp; Choo Choo</p></div><span class="p">$15</span><span class="p alt">$12</span></div>
+        <div class="row"><div><h3>Pub Burger</h3><p>Egg, cheese, bacon, lettuce, onion, tomatoes &amp; pickle</p></div><span class="p">$15</span><span class="p alt">$12</span></div>
+        <div class="row"><div><h3>Rail Burger</h3><p>Bacon, lettuce, onion, pepper jack cheese, tomato &amp; fried onion ring</p></div><span class="p">$15</span><span class="p alt">$12</span></div>
+        <div class="row"><div><h3>Aloha Burger</h3><p>Bacon, lettuce, cheese, pineapple &amp; sweet aioli</p></div><span class="p">$15</span><span class="p alt">$12</span></div>
+        <div class="row"><div><h3>Cheeseburger</h3><p>Lettuce, tomato &amp; onion</p></div><span class="p">$13</span><span class="p alt">$10</span></div>
+      </div>
+      <p class="legend"><span><i></i>Spicy</span><span>Gluten free bun $3</span><span>Tax and credit card fees are added to card transactions.</span></p>
+      <div class="board-foot">
+        <a class="go" href="services.html">The whole menu: wraps, phillys, loaded fries, lemon shake-ups <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M0 10h23M15 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
+        <span class="note">Prices as on our menu board, September 2026.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pair">
+  <figure class="imgzoom">
+    <img src="img/conductor.webp" width="1000" height="1001" loading="lazy" alt="Burger basket with pepper jack, jalapenos and Choo Choo sauce on the bun, beside seasoned fries on The Station's printed paper">
+    <figcaption>Pepper jack, jalapenos and Choo Choo sauce, on the truck's own printed paper.</figcaption>
+  </figure>
+  <figure class="imgzoom">
+    <img src="img/fries.webp" width="1000" height="1000" loading="lazy" alt="Fries covered in cheese sauce and chopped bacon in a red check basket">
+    <figcaption>Loaded bacon cheese fries.</figcaption>
+  </figure>
+</div>
+
+<!-- their own words, from the intro on their Facebook page -->
+<section class="say" aria-label="In their words">
+  <svg class="wheel" data-drift viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="88" stroke-width="16"/><circle cx="100" cy="100" r="20" stroke-width="12"/><path stroke-width="9" d="M100 20v160M20 100h160M43.4 43.4l113.2 113.2M156.6 43.4L43.4 156.6"/></g></svg>
+  <blockquote>
+    <p data-word-scrub>We believe you come as a guest and leave as a friend.</p>
+    <cite>“We love serving people and all of the amazing people that we meet!” The Station Food Truck, on their Facebook page.</cite>
+  </blockquote>
+</section>
+
+<!-- STATION STOPS -->
+<section class="wrap" id="stops" aria-labelledby="stops-h">
+  <div class="stops">
+    <div class="stops-text">
+      <h2 class="split" id="stops-h">Station Stops</h2>
+      <p>The truck moves. Every week we post the week's stops on Facebook under the name Station Stops: hospital lunch hours, school nights, markets, festivals and the odd tavern yard.</p>
+      <p>A regular one is lunch at OSF Main Campus on Glen Oak Ave (10:30 to 1:30 in our recent posts). If you are not sure where we are today, call and ask.</p>
+      <a class="go" href="https://www.facebook.com/Thestationfoodtruck">This week's stops on Facebook <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M0 10h23M15 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
+    </div>
+    <div class="timetable" data-fade-rows=".stop">
+      <header><span>A week on the road</span><span>23 to 28 November 2026, as posted</span></header>
+      <div class="stop"><span class="d">23<small>MON</small></span><span class="w">Washington Middle School, 100 N St</span><span class="t">4–7 PM</span></div>
+      <div class="stop"><span class="d">24<small>TUES</small></span><span class="w">OSF Main Campus</span><span class="t">10:30–1:30</span></div>
+      <div class="stop off"><span class="d">25<small>WED</small></span><span class="w">Private event</span><span class="t">Booked</span></div>
+      <div class="stop off"><span class="d">26<small>THURS</small></span><span class="w">Happy Thanksgiving everyone!</span><span class="t">Off</span></div>
+      <div class="stop"><span class="d">27<small>FRI</small></span><span class="w">Alpha Park Bartonville Christmas</span><span class="t">4–7 PM</span></div>
+      <div class="stop"><span class="d">28<small>SAT</small></span><span class="w">Christmas in Kickapoo, St. Mary's School</span><span class="t">4–7 PM</span></div>
+      <footer>A past week, shown as an example. Stops change every week.</footer>
+    </div>
+  </div>
+  <div class="areas">
+    <h3>Where we serve</h3>
+    <p>Peoria <i>/</i> Peoria Riverfront <i>/</i> Peoria Heights <i>/</i> West Peoria <i>/</i> Dunlap <i>/</i> Morton <i>/</i> Henry <i>/</i> Tazewell County <i>/</i> Woodford County <i>/</i> Henry County</p>
+  </div>
+</section>
+
+<figure class="wide">
+  <div class="frame"><img src="img/line.webp" width="1600" height="902" loading="lazy" alt="People ordering at The Station Food Truck's window at dusk, with the phone number 309-453-6700 on the side of the truck"></div>
+  <figcaption>The window at dusk. The number is on the side of the truck for a reason.</figcaption>
+</figure>
+
+<!-- BOOK THE TRUCK -->
+<section class="book wrap" id="book" aria-labelledby="book-h">
+  <div class="book-grid">
+    <figure>
+      <img src="img/cater.webp" width="1000" height="1236" loading="lazy" alt="The back door of the truck, lettered We Cater 309-453-6700, with a member of the crew smiling from the window above it">
+      <figcaption>It says so on the back door.</figcaption>
+    </figure>
+    <div class="book-text">
+      <h2 class="split" id="book-h">Your event, our truck</h2>
+      <p>We are booking events for 2027, and dates go quickly. Graduation parties, weddings, company lunches, festivals and private events: we take care of the food while you enjoy the day.</p>
+      <ul class="kinds" data-fade-rows="li">
+        <li>Weddings <span>and graduation parties</span></li>
+        <li>Corporate events <span>company lunches, employee appreciation</span></li>
+        <li>School events <span>homecomings</span></li>
+        <li>Special events <span>festivals, markets, holiday parties</span></li>
+      </ul>
+      <div class="ticket">
+        <div class="ticket-main">
+          <p>Have a date in mind? Call</p>
+          <a class="num" href="tel:+13094536700">309-453-6700</a>
+        </div>
+        <div class="ticket-side">
+          <a href="https://wa.me/13096485553">WhatsApp 309-648-5553</a>
+          <a href="mailto:speck4193@gmail.com">speck4193@gmail.com</a>
+          <a href="https://www.facebook.com/Thestationfoodtruck">Message us on Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT PEOPLE SAY: recommendations copied from their public Facebook reviews tab -->
+<section class="wrap" aria-labelledby="said-h">
+  <div class="said">
+    <div class="said-side">
+      <h2 class="split" id="said-h">What people say</h2>
+      <div class="pct" aria-hidden="true">100%</div>
+      <p>100% recommend on Facebook, from 30 reviews (December 2026).</p>
+    </div>
+    <div class="quotes">
+      <blockquote class="q"><p>“My family has been coming to the food station for a while now, the owners are extremely nice, and the food is also extremely good! They remember my order, and I always look forward to when they’re near. I’ll always recommend this food truck! My personal favorite is their conductor burger.”</p><footer><b>Jessica Campbell</b>, Facebook, October 2025</footer></blockquote>
+      <blockquote class="q"><p>“the absolute best gluten free burger I have had! Such a pleasant experience ordering gluten free and the order being prepared safely. Highly recommend”</p><footer><b>Morgan Fank</b>, Facebook, October 2025</footer></blockquote>
+      <blockquote class="q"><p>“One of the best burgers I’ve had, not kidding. Will be coming here every time they’re in town!”</p><footer><b>Sammy Lynn</b>, Facebook, May 2026</footer></blockquote>
+      <blockquote class="q"><p>“Great food! Best food truck around the Peoria area.”</p><footer><b>Michael Bonomo</b>, Facebook, March 2026</footer></blockquote>
+      <blockquote class="q"><p>“Had the tenderloin basket, enjoyed it very much. The fries were also very good! Thank you!”</p><footer><b>Andy Alex</b>, Facebook, October 2025</footer></blockquote>
+    </div>
+  </div>
+  <div class="wins">
+    <div><h3>Six Platinum awards</h3><p>Voted Platinum in six food &amp; drink categories in the 2026 CommunityVotes Peoria awards, among them Food Trucks, Burgers, Fries and Sandwiches &amp; Subs.</p></div>
+    <div><h3>Top 3 for best burgers</h3><p>Top 3 Finalist for Best Burgers in the 2026 Community Choice Awards.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-name" aria-hidden="true"><small>The</small>Station</div>
+  <p class="foot-sub">Food Truck · Peoria, Illinois · Family owned and operated</p>
+  <div class="foot-grid">
+    <div>
+      <h3>Call or message</h3>
+      <ul>
+        <li><a class="tel" href="tel:+13094536700">309-453-6700</a></li>
+        <li><a href="https://wa.me/13096485553">WhatsApp 309-648-5553</a></li>
+        <li><a href="mailto:speck4193@gmail.com">speck4193@gmail.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Follow the stops</h3>
+      <ul>
+        <li><a href="https://www.facebook.com/Thestationfoodtruck">Facebook: Thestationfoodtruck</a></li>
+        <li><a href="https://www.instagram.com/thestationfoodtruck/">Instagram: thestationfoodtruck</a></li>
+        <li><a href="https://www.instagram.com/stationfoodtruck/">Instagram: stationfoodtruck</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>On this site</h3>
+      <ul>
+        <li><a href="services.html">Menu &amp; catering</a></li>
+        <li><a href="#stops">Station Stops</a></li>
+        <li><a href="#book">Book the truck</a></li>
+      </ul>
+      <p>Hours change with the stop. Takeout from the window.</p>
+    </div>
+  </div>
+  <p class="concept">Design concept by Websmith for The Station Food Truck. Not the official site.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script src="shared/motion.js"></script>
+<script src="/t.js" defer></script>
+</body>
+</html>
