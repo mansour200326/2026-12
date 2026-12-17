@@ -1,0 +1,260 @@
+/* Canelo's Taqueria, Amarillo TX. Concept by Websmith.
+   Everything here comes from their own material:
+   red + peach = the round logo; orange = the truck; black/white checks = the
+   deli paper under every order in their photos. */
+
+:root{
+  --rojo:#a31c20;        /* logo disc */
+  --rojo-dk:#7c1217;
+  --durazno:#ffb39c;     /* logo lettering */
+  --naranja:#f46b1b;     /* the truck */
+  --negro:#141110;       /* menu board on the truck */
+  --papel:#ffffff;       /* deli paper */
+  --gris:#5a5350;
+  --display:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
+  --body:"Karla",system-ui,sans-serif;
+  --pad:clamp(1.25rem,4.5vw,4.5rem);
+  --check:28px;
+}
+
+html{scroll-behavior:auto}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.55;color:var(--negro);background:var(--papel);overflow-x:clip}
+a{color:inherit}
+img{height:auto}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:.005em}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:2px}
+.on-rojo :focus-visible,.on-negro :focus-visible{outline-color:#fff}
+.on-naranja :focus-visible{outline-color:var(--negro)}
+html:lang(es) h1,html:lang(es) h2,html:lang(es) h3,html:lang(es) .big{line-height:1}
+.skip{background:var(--negro);color:#fff;padding:.9rem 1.2rem;font-weight:700}
+
+/* the deli-paper strip that separates slabs */
+.checks{height:calc(var(--check)*2);background:conic-gradient(var(--negro) 25%,var(--papel) 0 50%,var(--negro) 0 75%,var(--papel) 0) 0 0/calc(var(--check)*2) calc(var(--check)*2)}
+
+/* ---------- holiday notice ---------- */
+.aviso{background:var(--negro);color:#fff;font-size:1rem;padding:.7rem var(--pad);display:flex;flex-wrap:wrap;gap:.2rem 1.4rem}
+.aviso b{color:var(--durazno);font-weight:700}
+.aviso span{opacity:.82}
+
+/* ---------- header ---------- */
+.nav{background:var(--rojo);color:#fff;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem 2rem;padding:.6rem var(--pad);border-bottom:2px solid var(--negro)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;min-height:48px}
+.brand img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px var(--durazno)}
+.brand b{font-family:var(--display);font-weight:800;font-size:1.75rem;text-transform:uppercase;line-height:1;color:var(--durazno)}
+.links{display:flex;gap:.25rem 1.6rem;list-style:none;justify-content:flex-end;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem;text-decoration:none;font-weight:500;border-bottom:3px solid transparent;transition:border-color .2s}
+.links a[aria-current="page"]{border-bottom-color:var(--durazno)}
+.nav-tel{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;background:var(--negro);color:#fff;text-decoration:none;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;transition:background .2s,color .2s}
+
+/* ---------- hero: red slab + their salsa photo ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);background:var(--rojo);color:#fff;position:relative}
+.hero-rojo{padding:clamp(2rem,5vw,4.5rem) var(--pad) clamp(2.5rem,5vw,4rem);display:flex;flex-direction:column;justify-content:flex-end;gap:1.5rem;min-height:min(46rem,calc(100svh - 7.5rem))}
+.hero h1{font-size:clamp(3.2rem,8.2vw,8.4rem);color:var(--durazno);max-width:9.5em}
+.hero-copy p{font-size:clamp(1.1rem,1.5vw,1.35rem);max-width:30em;line-height:1.45}
+.call{display:grid;gap:.1rem;text-decoration:none;width:fit-content}
+.call small{font-size:1rem;font-weight:500}
+.call strong{white-space:nowrap;font-family:var(--display);font-weight:900;font-size:clamp(3.4rem,7vw,6.2rem);line-height:.9;color:#fff;font-variant-numeric:tabular-nums;background:linear-gradient(var(--durazno),var(--durazno)) 0 100%/100% 6px no-repeat;padding-bottom:.12em;transition:background-size .25s,color .2s}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2.5rem;border-top:2px solid rgba(255,255,255,.35);padding-top:1.2rem;max-width:44rem}
+.facts dt{font-weight:700;color:var(--durazno)}
+.facts dd{line-height:1.4}
+.facts a,.dicen cite a{text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.estado{font-weight:700}
+.estado::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--durazno);margin-right:.5em}
+.estado[data-state="open"]::before{background:#7be07f}
+.hero-foto{position:relative;overflow:hidden;border-left:2px solid var(--negro);min-height:22rem}
+.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero-foto figcaption{position:absolute;right:0;bottom:0;background:var(--papel);color:var(--negro);font-size:.95rem;padding:.45rem .8rem;max-width:80%}
+.sello{position:absolute;left:58%;top:clamp(1.5rem,6vw,5rem);width:clamp(96px,11vw,168px);margin-left:calc(clamp(96px,11vw,168px)/-2);z-index:2;border-radius:50%;box-shadow:0 0 0 3px var(--negro),0 0 0 9px var(--papel),0 0 0 11px var(--negro)}
+.sello img{width:100%;border-radius:50%}
+
+/* ---------- marquee of what's on the board ---------- */
+.marquee{background:var(--negro);color:var(--durazno);font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1;padding:.32em 0 .38em}
+.marquee span{padding-right:.6em}
+.marquee i{font-style:normal;color:var(--naranja);padding:0 .35em}
+
+/* ---------- statement ---------- */
+.dicho{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,5vw,5rem);align-items:end;padding:clamp(3.5rem,9vw,8rem) var(--pad)}
+.dicho .big{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.3rem,5.4vw,5.2rem);line-height:.92}
+.dicho figure{position:relative}
+.dicho figure img{width:100%;border:2px solid var(--negro)}
+.dicho figcaption{font-size:.95rem;color:var(--gris);margin-top:.6rem}
+
+/* ---------- menu board (black, like the board on the truck) ---------- */
+.pizarra{background:var(--negro);color:#fff;padding:clamp(3rem,7vw,6.5rem) var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2rem clamp(2rem,5vw,5rem)}
+.pizarra h2{font-size:clamp(3rem,6.6vw,6.4rem);color:var(--durazno)}
+.pizarra .lado{position:sticky;top:2rem;align-self:start;display:grid;gap:1.2rem}
+.pizarra .lado p{max-width:24em;color:#e9e2dd}
+.rows{list-style:none;border-top:2px solid #fff}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:.4rem 1.5rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid rgba(255,255,255,.3)}
+.row figure{width:104px;height:104px;overflow:hidden;border-radius:50%;box-shadow:0 0 0 2px var(--durazno)}
+.row img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.row h3{font-size:clamp(2.2rem,4.4vw,4rem);color:#fff}
+.row p{color:#e9e2dd;max-width:34em}
+.row em{font-style:normal;color:var(--durazno)}
+.flecha{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;width:fit-content}
+.flecha::after{content:"\2192";transition:transform .2s}
+
+/* ---------- azada fries, three frames from their reel (orange) ---------- */
+.papas{background:var(--naranja);color:var(--negro)}
+.papas .stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding:clamp(2rem,5vw,4rem) var(--pad)}
+.papas .num{font-family:var(--display);font-weight:900;font-size:clamp(5rem,13vw,13rem);line-height:.8;color:var(--papel);-webkit-text-stroke:6px var(--negro);paint-order:stroke fill}
+.papas h3{font-size:clamp(2.6rem,5.6vw,5.4rem);margin:.15em 0 .25em}
+.papas .titulo{position:absolute;z-index:2;top:clamp(1.4rem,3vw,2.4rem);left:var(--pad);font-size:clamp(1.9rem,3vw,2.8rem);border-bottom:4px solid var(--negro);padding-bottom:.12em}
+.papas p{max-width:26em;font-size:1.125rem}
+.papas figure{border:2px solid var(--negro);background:var(--negro)}
+.papas figure{max-width:724px;justify-self:end;width:100%}
+.papas figure img{width:100%}
+.papas .prog{position:absolute;left:var(--pad);right:var(--pad);bottom:1.6rem;height:6px;background:rgba(20,17,16,.25)}
+.papas .prog i{height:100%;background:var(--negro)}
+
+/* ---------- checkerboard of their own photos ---------- */
+.tablero{padding:clamp(3.5rem,8vw,7rem) var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2rem clamp(2rem,5vw,5rem);align-items:start}
+.tablero h2{font-size:clamp(3rem,6.2vw,6rem);color:var(--rojo)}
+.tablero .lado{display:grid;gap:1.1rem}
+.tablero .lado p{max-width:25em}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1020px;border:2px solid var(--negro)}
+.grid > *{aspect-ratio:1;overflow:hidden}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.grid .c{background:var(--negro);display:grid;place-items:center;color:var(--durazno);font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1rem,2.2vw,2rem);line-height:.9;text-align:center}
+.grid .c.r{background:var(--rojo)}
+.grid .c.n{background:var(--naranja);color:var(--negro)}
+
+/* ---------- what people say (red flood) ---------- */
+.dicen{background:var(--rojo);color:#fff;padding:clamp(3.5rem,8vw,7rem) var(--pad);display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:2.5rem clamp(2rem,6vw,6rem);align-items:end}
+.dicen blockquote p{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,6vw,6rem);line-height:.9;color:var(--durazno)}
+.dicen cite{display:block;font-style:normal;margin-top:1.3rem;max-width:34em}
+.fb{border-left:2px solid var(--durazno);padding-left:1.5rem}
+.fb strong{display:block;font-family:var(--display);font-weight:900;font-size:clamp(5rem,10vw,9.5rem);line-height:.82}
+.fb p{margin-top:.6rem;max-width:16em}
+
+/* ---------- find the truck ---------- */
+.donde{padding:clamp(3.5rem,8vw,7rem) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem clamp(2rem,5vw,5rem)}
+.donde h2{font-size:clamp(3rem,6.2vw,6rem);color:var(--rojo)}
+.donde address{font-style:normal;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,4vw,3.6rem);line-height:.92;margin:1.2rem 0 .6rem}
+.horas{width:100%;border-collapse:collapse;margin:1.4rem 0;max-width:26rem}
+.horas th,.horas td{text-align:left;padding:.6rem 0;border-bottom:1px solid rgba(20,17,16,.25);font-weight:400}
+.horas td{text-align:right;font-variant-numeric:tabular-nums}
+.horas tr.hoy th,.horas tr.hoy td{font-weight:700;color:var(--rojo)}
+.horas caption{text-align:left;font-weight:700;padding-bottom:.3rem}
+.nota{border-left:6px solid var(--naranja);padding:.3rem 0 .3rem 1rem;max-width:28rem}
+.canales{list-style:none;display:grid;gap:.1rem;margin-top:1.4rem}
+.canales a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+.canales span{color:var(--gris)}
+.mapa{position:relative;align-self:start}
+.mapa iframe{display:block;width:100%;height:clamp(22rem,44vw,34rem);border:2px solid var(--negro);background:#e8e4e1}
+.mapa figure{position:absolute;left:-2.5rem;bottom:-3rem;width:clamp(150px,17vw,230px);border:2px solid var(--negro);background:var(--papel);padding:6px 6px 0}
+.mapa figure img{width:100%}
+.mapa figcaption{font-size:.9rem;padding:.35rem .2rem .45rem;line-height:1.3}
+.mapa .flecha{margin-top:.6rem;float:right}
+
+/* ---------- footer ---------- */
+.pie{background:var(--negro);color:#fff;padding:clamp(2.5rem,6vw,5rem) var(--pad) 1.6rem;overflow:hidden}
+.pie .giant{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:27.5vw;line-height:.74;color:var(--rojo);white-space:nowrap;margin:0 0 .12em -.03em}
+.pie .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;border-top:2px solid #fff;padding-top:1.6rem}
+.pie h3{font-size:1.5rem;color:var(--durazno);margin-bottom:.5rem;line-height:1}
+.pie ul{list-style:none}
+.pie .cols a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.pie .concept{margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.3);font-size:.95rem;color:#d8d0cb}
+
+/* ---------- menu page ---------- */
+.cabeza{background:var(--naranja);color:var(--negro);padding:clamp(2.5rem,6vw,5rem) var(--pad);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem clamp(2rem,5vw,5rem);align-items:end}
+.cabeza h1{font-size:clamp(4.5rem,15vw,15rem);line-height:.82;color:var(--negro)}
+.cabeza p{font-size:1.2rem;max-width:26em}
+.cabeza .call strong{color:var(--negro);background-image:linear-gradient(var(--negro),var(--negro))}
+.chips{position:sticky;top:0;z-index:5;background:var(--negro);display:flex;gap:0 1.6rem;padding:0 var(--pad);overflow-x:auto;list-style:none;scrollbar-width:none}
+.chips a{display:inline-flex;align-items:center;min-height:48px;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.cat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:1.5rem clamp(2rem,5vw,5rem);padding:clamp(2.5rem,6vw,5rem) var(--pad);border-bottom:2px solid var(--negro);scroll-margin-top:48px}
+.cat h2{font-size:clamp(3rem,7vw,6.6rem);color:var(--rojo)}
+.cat .lado{display:grid;gap:1rem;align-content:start}
+.cat .lado figure{max-width:22rem;border:2px solid var(--negro)}
+.cat .lado figure.round{width:150px;height:150px;border-radius:50%;overflow:hidden}
+.cat .lado figcaption{font-size:.9rem;padding:.35rem .5rem;background:var(--papel)}
+.items{list-style:none;border-top:2px solid var(--negro)}
+.item{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.2rem 2rem;padding:1.1rem 0;border-bottom:1px solid rgba(20,17,16,.3);align-items:baseline}
+.item h3{font-size:clamp(2rem,3.6vw,3.2rem)}
+.item h3 small{display:block;font-family:var(--body);font-weight:500;font-size:1rem;text-transform:none;letter-spacing:0;line-height:1.3;color:var(--rojo);margin-top:.25rem}
+.cat.on-negro{background:var(--negro);color:#fff}
+.cat.on-negro h2{color:var(--durazno)}
+.cat.on-negro .items{border-top-color:#fff}
+.cat.on-negro .item{border-bottom-color:rgba(255,255,255,.3)}
+.cat.on-negro .item h3 small{color:var(--durazno)}
+.cat.on-rojo{background:var(--rojo);color:#fff}
+.cat.on-rojo h2{color:var(--durazno)}
+.cat.on-rojo .items{border-top-color:#fff}
+.cat.on-rojo .item{border-bottom-color:rgba(255,255,255,.35)}
+.cat.on-rojo .item h3 small{color:var(--durazno)}
+.pedir{display:inline-flex;align-items:center;min-height:48px;padding:0 1.2rem;background:var(--negro);color:#fff;text-decoration:none;font-weight:700;width:fit-content;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.on-negro .pedir,.on-rojo .pedir{background:var(--papel);color:var(--negro)}
+.tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--negro)}
+.tira img{width:100%;height:100%;object-fit:cover}
+.tira figure + figure{border-left:2px solid var(--negro)}
+
+/* ---------- hover only where there is a real pointer ---------- */
+@media (hover:hover) and (pointer:fine){
+  .links a:hover{border-bottom-color:#fff}
+  .nav-tel:hover{background:var(--durazno);color:var(--negro)}
+  .call:hover strong{background-size:100% 100%;color:var(--rojo)}
+  .cabeza .call:hover strong{color:var(--naranja)}
+  .row:hover img,.grid img:hover{transform:scale(1.08)}
+  .flecha:hover::after{transform:translateX(6px)}
+  .pedir:hover{background:var(--rojo);color:#fff}
+  .on-negro .pedir:hover,.on-rojo .pedir:hover{background:var(--durazno);color:var(--negro)}
+  .canales a:hover,.pie .cols a:hover{text-decoration-thickness:3px}
+}
+
+/* ---------- tablet and down ---------- */
+@media (max-width:900px){
+  .nav{grid-template-columns:1fr auto;gap:0 1rem;padding-bottom:0}
+  .nav nav{grid-column:1/-1;grid-row:2;border-top:1px solid rgba(255,255,255,.3);margin-top:.5rem}
+  .links{justify-content:flex-start;gap:0 1.1rem}
+  .links a{font-size:1rem}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-rojo{min-height:0;padding-top:1.6rem;padding-bottom:4.2rem;gap:1.2rem}
+  .hero-foto{border-left:0;border-top:2px solid var(--negro);aspect-ratio:4/5;min-height:0}
+  .sello{left:auto;right:var(--pad);top:auto;bottom:calc(100vw*1.25 - 48px);margin:0;width:96px}
+  .call{width:100%}
+  .call strong{font-size:clamp(3rem,16.5vw,5.4rem)}
+  .dicho,.pizarra,.tablero,.dicen,.donde,.cabeza,.cat{grid-template-columns:minmax(0,1fr)}
+  .pizarra .lado{position:static}
+  .papas .stage{grid-template-columns:minmax(0,1fr);align-content:center}
+  .fb{border-left:0;padding-left:0;border-top:2px solid var(--durazno);padding-top:1.2rem}
+  .mapa figure{position:static;width:min(230px,60%);margin-top:1.2rem}
+  .mapa .flecha{float:none}
+  .pie .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .item{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  :root{--check:20px}
+  .aviso{font-size:.95rem;padding:.55rem var(--pad);line-height:1.35}
+  .brand b{font-size:1.5rem}
+  .nav-tel{padding:0 .7rem}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:76px minmax(0,1fr);gap:.3rem 1rem}
+  .row figure{width:76px;height:76px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid > *{order:var(--o4)}
+  .pie .cols{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+  .tira{grid-template-columns:minmax(0,1fr)}
+  .tira figure + figure{border-left:0;border-top:2px solid var(--negro)}
+  .papas .num{-webkit-text-stroke-width:4px}
+}
+@media (max-width:360px){
+  .brand b{font-size:1.25rem}
+  .brand img{width:40px;height:40px}
+  .brand{gap:.5rem}
+}
+
+/* pinned frames only make sense on a wide screen; below that they stack */
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){
+  .papas .stage{height:100%}
+}
+@media (max-width:767px){
+  .papas .titulo{position:static;margin:2.5rem var(--pad) 0;width:fit-content}
+  .papas .stage{padding-top:2.5rem;padding-bottom:2.5rem}
+  .papas .stage + .stage{border-top:2px solid var(--negro)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+  .papas .titulo{position:static;margin:2.5rem var(--pad) 0;width:fit-content}
+  .papas .stage + .stage{border-top:2px solid var(--negro)}
+}
