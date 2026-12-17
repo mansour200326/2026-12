@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Gaona's Mexican Bite, Eagle Pass TX: this site's own design.
+   Everything comes from their building and their table:
+   the red front wall with teal trim and a limestone base, the string of
+   pennants over the door, the yellow painted lettering ("Menudo y Barbacoa"),
+   the brown barro plates with a white dotted rim, and the black tablecloth
+   with the gmb logo stitched on it.
+   Motion behaviour is in shared/motion.js (never edited). No motion CSS here
+   beyond short hover/focus transitions.
+   ========================================================================== */
+
+:root{
+  --wall:#c41c38;        /* front wall */
+  --wall-deep:#8f1029;   /* wall in shadow, hard shadow under the lettering */
+  --paint:#ffd84a;       /* painted lettering and the lit door frame */
+  --trim:#1c7f7b;        /* teal trim around roof and windows */
+  --trim-deep:#0f4e4c;
+  --clay:#a34a27;        /* barro plates */
+  --clay-deep:#3b160c;
+  --stone:#f1e9db;       /* limestone base course */
+  --paper:#fffdf8;
+  --ink:#24120f;
+  --cloth:#15121a;       /* black tablecloth */
+  --cactus:#2f9d48;
+  --font-display:"Rozha One",Georgia,serif;
+  --font-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(1.1rem,4.2vw,4rem);
+  --max:82rem;
+  --t:200ms;
+}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--font-body);overflow-x:hidden}
+img{height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1;letter-spacing:.005em}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--trim);outline-offset:3px;border-radius:2px}
+.on-wall :focus-visible,.on-dark :focus-visible,.callbar:focus-visible{outline-color:var(--paint)}
+.skip:focus{background:var(--paint);color:var(--ink);padding:.7rem 1rem;font-weight:700}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+
+/* ---------- pennants: the string over their door ---------- */
+.pennants{height:22px;background-repeat:repeat-x;background-size:112px 22px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='22'%3E%3Cpath d='M0 0h28L14 22z' fill='%232d57c8'/%3E%3Cpath d='M28 0h28L42 22z' fill='%23ffd84a'/%3E%3Cpath d='M56 0h28L70 22z' fill='%23fffdf8'/%3E%3Cpath d='M84 0h28L98 22z' fill='%232f9d48'/%3E%3C/svg%3E")}
+.trim{height:9px;background:var(--trim)}
+/* the white dotted rim of the barro plates, used as a rule */
+.rim{height:0;border-top:7px dotted var(--paper);opacity:.95}
+.rim-clay{border-top-color:var(--clay)}
+
+/* ---------- header ---------- */
+.nav{background:var(--paper);display:flex;align-items:center;gap:1rem 1.6rem;flex-wrap:wrap;padding:.6rem var(--pad)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;min-height:56px;margin-right:auto}
+.brand img{width:56px;height:56px;border-radius:50%;border:2px solid var(--clay)}
+.brand b{font:400 1.35rem/1 var(--font-display)}
+.brand small{display:block;font:500 .875rem/1.2 var(--font-body);color:#6a4a40;margin-top:.2rem}
+.links{display:flex;align-items:center;gap:.2rem}
+.links a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 .8rem;text-decoration:none;font-weight:600;border-bottom:3px solid transparent;transition:border-color var(--t),color var(--t)}
+.links a[aria-current="page"]{border-bottom-color:var(--wall);color:var(--wall)}
+.lang{display:inline-flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 .6rem;text-decoration:none;font-weight:700;font-size:.9rem}
+.lang a[aria-current="true"]{background:var(--ink);color:var(--paper)}
+.nav-tel{display:inline-flex;align-items:center;min-height:44px;font:400 1.3rem/1 var(--font-display);text-decoration:none;color:var(--wall);white-space:nowrap}
+.nav-tel span{font:600 .875rem/1 var(--font-body);color:var(--ink);margin-right:.55rem}
+@media (hover:hover) and (pointer:fine){
+  .links a:hover{border-bottom-color:var(--clay)}
+  .lang a:hover{background:var(--stone)}
+  .lang a[aria-current="true"]:hover{background:var(--ink)}
+  .nav-tel:hover{text-decoration:underline;text-underline-offset:.2em}
+}
+
+/* ---------- hero: the front wall ---------- */
+.hero{position:relative;background:var(--wall);color:#fff;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1rem,2vw,2rem);padding-block:clamp(2.2rem,6vh,4.5rem) clamp(2.5rem,7vh,5rem);align-items:start;grid-template-rows:auto auto 1fr auto}
+.painted{grid-column:1 / span 8;grid-row:1;font-size:clamp(3.6rem,11.2vw,11.5rem);line-height:.86;color:var(--paint);text-shadow:.035em .035em 0 var(--wall-deep);padding-bottom:.08em;position:relative;z-index:2}
+.painted .y{font-size:.55em;color:#fff;vertical-align:.18em;padding:0 .08em}
+.plate{grid-column:8 / span 5;grid-row:1 / span 3;align-self:center;justify-self:end;width:min(100%,31rem);margin-right:calc(var(--pad) * -.6);aspect-ratio:5/6;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px var(--wall),0 0 0 10px var(--paint);position:relative;z-index:1}
+.plate img{width:100%;height:100%;object-fit:cover}
+.plate-cap{grid-column:9 / span 4;grid-row:4;justify-self:end;align-self:start;text-align:right;font-size:.88rem;color:#ffe3e6;margin-top:1rem;max-width:24rem}
+.hero-text{grid-column:1 / span 6;grid-row:2;margin-top:clamp(1.2rem,3vh,2rem);position:relative;z-index:2}
+.hero-text p{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.45;max-width:34ch}
+.hero-text p b{font-weight:700}
+.hero-call{grid-column:1 / span 6;grid-row:3;margin-top:1.4rem;position:relative;z-index:2}
+.call{display:inline-flex;align-items:baseline;gap:.9rem;flex-wrap:wrap;min-height:64px;padding:.75rem 1.3rem;background:var(--paint);color:var(--ink);text-decoration:none;border-radius:6px;box-shadow:5px 5px 0 var(--wall-deep);transition:transform var(--t),box-shadow var(--t)}
+.call small{font:700 .95rem/1 var(--font-body)}
+.call b{font:400 clamp(1.7rem,3vw,2.4rem)/1 var(--font-display);white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.call:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--wall-deep)}}
+
+/* the board: their breakfast plates as painted on a paper sign */
+.board{grid-column:1 / span 8;grid-row:4;margin-top:clamp(2rem,5vh,3.2rem);background:var(--paper);color:var(--ink);border-radius:4px;padding:1.3rem 1.5rem 1.2rem;position:relative;z-index:2;box-shadow:7px 7px 0 var(--wall-deep)}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem 1.5rem;flex-wrap:wrap;padding-bottom:.8rem;border-bottom:5px dotted var(--clay)}
+.board-head h2{font-size:clamp(1.5rem,2.3vw,2rem)}
+.board-head .hrs{font:700 1rem/1 var(--font-body);color:var(--wall)}
+.board ul{columns:2;column-gap:2rem;padding:.9rem 0 .8rem}
+.board li{break-inside:avoid;padding:.28rem 0;font-weight:600;border-bottom:1px solid #eadfce}
+.board-foot{display:flex;justify-content:space-between;gap:.6rem 1.5rem;flex-wrap:wrap;font-size:.95rem}
+.board-foot a{font-weight:700;color:var(--wall);display:inline-flex;align-items:center;min-height:44px}
+.now{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700}
+.now i{width:.7rem;height:.7rem;border-radius:50%;background:var(--cactus);flex:none}
+.now[data-state="closed"] i{background:#9b8f88}
+
+/* ---------- names strip ---------- */
+.marquee{background:var(--stone);color:var(--clay-deep);padding:.85rem 0;font:400 clamp(1.3rem,2.4vw,1.9rem)/1 var(--font-display);border-bottom:7px dotted var(--clay)}
+.marquee .track span{padding-right:0}
+.marquee .track span i{font-style:normal;color:var(--wall);padding:0 .45em}
+
+/* ---------- section basics ---------- */
+.sec{padding-block:clamp(3.5rem,10vh,7rem)}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2rem;align-items:end;margin-bottom:clamp(2rem,5vh,3.5rem)}
+.sec-head h2{grid-column:1 / span 7;font-size:clamp(2.4rem,6vw,5.2rem)}
+.sec-head p{grid-column:9 / span 4;font-size:1rem;color:#5a3f36}
+.more{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:700;color:var(--wall);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.more svg{width:1.1em;height:1.1em;transition:transform var(--t)}
+@media (hover:hover) and (pointer:fine){.more:hover svg{transform:translateX(4px)}}
+
+/* ---------- breakfast plates: oval, like the plates themselves ---------- */
+.plates{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2rem,4vw,3.5rem) clamp(1.2rem,2.5vw,2.5rem)}
+.dish{grid-column:span 4}
+.dish:nth-child(3n+2){margin-top:clamp(1.5rem,5vw,4.5rem)}
+.dish-ph{aspect-ratio:3/2;border-radius:50%;overflow:hidden;background:var(--clay)}
+.dish-ph img{width:100%;height:100%;object-fit:cover;transition:transform var(--t)}
+@media (hover:hover) and (pointer:fine){.dish:hover .dish-ph img{transform:scale(1.05)}}
+.dish h3{font-size:clamp(1.45rem,2.2vw,1.9rem);margin-top:1rem}
+.dish p{font-size:1rem;color:#5a3f36;margin-top:.35rem;max-width:30ch}
+.plates-foot{margin-top:clamp(2rem,5vh,3rem);display:flex;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;align-items:center;border-top:7px dotted var(--clay);padding-top:1.2rem}
+.plates-foot p{max-width:46ch;color:#5a3f36;font-size:1rem}
+
+/* ---------- menudo: on the black tablecloth ---------- */
+.cloth{background:var(--cloth);color:#f6efe6}
+.cloth-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1.2rem,3vw,3rem);align-items:start}
+.cloth h2{grid-column:1 / span 12;font-size:clamp(3.4rem,12vw,11rem);color:var(--paint);line-height:.86;margin-bottom:clamp(1.5rem,4vh,3rem)}
+.cups{grid-column:1 / span 6}
+.cups img,.bowl img,.tort img{width:100%;border-radius:4px}
+.cups figcaption,.bowl figcaption,.tort figcaption,.fig figcaption{font-size:.9rem;margin-top:.6rem;color:#cfc4bb}
+.post{grid-column:8 / span 5;padding-top:clamp(.5rem,3vh,2.5rem)}
+.post p.big{font:400 clamp(1.55rem,2.5vw,2.3rem)/1.18 var(--font-display)}
+.post cite{display:block;font-style:normal;font-size:.95rem;color:#cfc4bb;margin-top:1.1rem}
+.post .call{margin-top:1.8rem;box-shadow:5px 5px 0 #000}
+.bowl{grid-column:3 / span 5;margin-top:clamp(2rem,6vh,4.5rem)}
+.tort{grid-column:8 / span 5;margin-top:clamp(3rem,10vh,8rem)}
+
+/* ---------- gorditas + cuaresma, on stone ---------- */
+.stone{background:var(--stone);overflow:hidden}
+.gord{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1.2rem,3vw,3rem);align-items:center}
+.gord figure{grid-column:1 / span 4}
+.gord figure img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.gord > div{grid-column:6 / span 6}
+.gord h2{font-size:clamp(2.2rem,5.2vw,4.6rem)}
+.gord p{margin-top:1rem;max-width:44ch}
+.lent{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1.2rem,3vw,3rem);margin-top:clamp(3.5rem,10vh,7rem);align-items:start}
+.lent-copy{grid-column:1 / span 5}
+.lent-copy h2{font-size:clamp(2.2rem,5.2vw,4.6rem)}
+.lent-copy p{margin-top:1rem;max-width:40ch}
+.lent-list{margin-top:1.4rem;border-top:2px solid var(--ink)}
+.lent-list li{display:grid;grid-template-columns:6.2rem 1fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid #cdbfa9}
+.lent-list b{font:400 1.25rem/1.2 var(--font-display)}
+.lent-ph{grid-column:7 / span 6;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lent-ph img{width:100%;border-radius:4px}
+.lent-ph .wide{grid-column:1 / -1}
+.lent-ph figcaption{font-size:.9rem;color:#5a3f36;margin-top:.5rem}
+.turn{width:min(15rem,44vw);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:6rem 0 4rem auto}
+.turn img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- what people wrote: teal, like the trim ---------- */
+.said{background:var(--trim-deep);color:#f3fbfa}
+.said-head{display:grid;grid-template-columns:7fr 5fr;column-gap:clamp(1.2rem,3vw,3rem);align-items:end}
+.said h2{font-size:clamp(2.2rem,5.2vw,4.6rem);max-width:14ch}
+.said .src{margin-top:1rem;color:#c9e6e3;max-width:48ch;font-size:1rem}
+.said .src a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#fff}
+.quotes{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2rem,4vw,3.5rem) clamp(1.2rem,3vw,3rem);margin-top:clamp(2rem,6vh,4rem)}
+.q{grid-column:span 6;border-top:7px dotted var(--paint);padding-top:1.2rem}
+.q:nth-child(2){margin-top:clamp(0rem,6vw,5rem)}
+.q:nth-child(3){grid-column:2 / span 6}
+.q:nth-child(4){grid-column:8 / span 5}
+.q blockquote{font:400 clamp(1.4rem,2.2vw,2rem)/1.2 var(--font-display)}
+.q figcaption{margin-top:.8rem;font-size:.95rem;color:#c9e6e3}
+
+/* ---------- find us ---------- */
+.find-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1.2rem,3vw,3rem);align-items:start}
+.find-ph{grid-column:1 / span 6}
+.find-ph img{width:100%;border-radius:4px}
+.find-ph figcaption{font-size:.9rem;color:#5a3f36;margin-top:.6rem}
+.find-info{grid-column:8 / span 5}
+.find-info h2{font-size:clamp(2.4rem,5.4vw,4.8rem)}
+.find-info address{font-style:normal;font-size:1.2rem;margin-top:1rem}
+.hours{margin-top:1.6rem;border-top:2px solid var(--ink)}
+.hours div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid #e3d8c6}
+.hours dt{font-weight:600}
+.hours dd{font:400 1.25rem/1.2 var(--font-display);white-space:nowrap}
+.find-info .call{margin-top:1.6rem;box-shadow:5px 5px 0 var(--clay)}
+.contact-lines{margin-top:1.2rem}
+.contact-lines a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:.22em;overflow-wrap:anywhere}
+.map{margin-top:clamp(2rem,6vh,4rem);border:3px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--stone)}
+.map iframe{display:block;width:100%;height:clamp(260px,42vh,420px);border:0}
+
+/* ---------- footer ---------- */
+.foot{background:var(--clay-deep);color:#f4e7dc}
+.foot-grid{display:grid;grid-template-columns:5fr 3fr 3fr;gap:2.5rem;padding-block:clamp(2.5rem,7vh,4.5rem) 2rem}
+.foot .brand b{font-size:1.9rem}
+.foot .brand small{color:#e0c7b6}
+.foot h3{font:700 1rem/1.2 var(--font-body);color:var(--paint);margin-bottom:.6rem}
+.foot p,.foot li{font-size:1rem}
+.foot a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;text-underline-offset:.22em;overflow-wrap:anywhere}
+.foot .big-tel{font:400 clamp(2rem,4vw,3rem)/1 var(--font-display);color:var(--paint);text-decoration:none;margin-top:.8rem}
+.note{border-top:1px solid #6b3a2a;padding-block:1.1rem 1.4rem;font-size:.9rem;color:#e0c7b6}
+
+/* ---------- mobile call bar (plain bar, in their yellow) ---------- */
+.callbar{display:none}
+
+/* ---------- menu page ---------- */
+.page-head{background:var(--wall);color:#fff}
+.page-head .wrap{padding-block:clamp(2rem,6vh,4rem) clamp(2rem,6vh,3.5rem)}
+.page-head h1{font-size:clamp(3.4rem,11vw,10rem);color:var(--paint);text-shadow:.035em .035em 0 var(--wall-deep);line-height:.88}
+.page-head p{margin-top:1.1rem;max-width:52ch;font-size:1.15rem}
+.inline-tel{font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;background:var(--wall-deep);color:#fff;border-radius:4px;text-decoration:none;font-weight:700;transition:background var(--t),color var(--t)}
+@media (hover:hover) and (pointer:fine){.chips a:hover{background:var(--paint);color:var(--ink)}}
+.rows{border-top:2px solid var(--ink)}
+.mrow{display:grid;grid-template-columns:3.2rem minmax(0,15rem) 1fr;gap:1rem clamp(1.2rem,3vw,3rem);align-items:center;padding:1.4rem 0;border-bottom:1px solid #e3d8c6}
+.mrow:nth-child(even){grid-template-columns:3.2rem 1fr minmax(0,15rem)}
+.mrow:nth-child(even) .dish-ph{order:3}
+.mrow .n{font:400 1.5rem/1 var(--font-display);color:var(--clay)}
+.mrow h3{font-size:clamp(1.6rem,3.2vw,2.7rem)}
+.mrow p{margin-top:.4rem;color:#5a3f36;max-width:46ch}
+.side-note{margin-top:1.5rem;font-size:1rem;color:#5a3f36;max-width:60ch}
+.mixtos{display:grid;grid-template-columns:repeat(2,1fr);gap:0 clamp(1.5rem,4vw,4rem);margin-top:2rem;border-top:2px solid var(--ink)}
+.mixto{padding:1.2rem 0;border-bottom:1px solid #cdbfa9}
+.mixto h3{font-size:1.7rem}
+.mixto p{margin-top:.4rem}
+.also{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(1.2rem,3vw,3rem);align-items:start}
+.also h2{grid-column:1 / span 5;font-size:clamp(2rem,4.4vw,3.8rem)}
+.also ul{grid-column:7 / span 6;border-top:2px solid var(--ink)}
+.also li{padding:.9rem 0;border-bottom:1px solid #e3d8c6}
+.also li b{font:400 1.35rem/1.2 var(--font-display);display:block}
+.also li span{color:#5a3f36;font-size:1rem}
+.endcall{background:var(--wall);color:#fff}
+.endcall .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem 3rem;flex-wrap:wrap;padding-block:clamp(2.5rem,7vh,4rem)}
+.endcall h2{font-size:clamp(2rem,4.6vw,4rem);color:var(--paint);max-width:16ch}
+
+/* ---------- tablet ---------- */
+@media (max-width:1023px){
+  .painted{grid-column:1 / -1}
+  .plate{grid-column:8 / span 5;grid-row:2 / span 2;width:100%;margin-right:0}
+  .plate-cap{display:none}
+  .hero-text,.hero-call{grid-column:1 / span 7}
+  .board{grid-column:1 / -1}
+  .sec-head h2{grid-column:1 / -1}
+  .sec-head p{grid-column:1 / span 9;margin-top:1rem}
+  .dish{grid-column:span 6}
+  .dish:nth-child(3n+2){margin-top:0}
+  .dish:nth-child(even){margin-top:2.5rem}
+  .post{grid-column:7 / span 6}
+  .find-info{grid-column:7 / span 6}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid > :first-child{grid-column:1 / -1}
+}
+
+/* ---------- phone ---------- */
+@media (max-width:719px){
+  body{padding-bottom:64px}
+  .nav{gap:.2rem .6rem;padding-block:.5rem}
+  .brand{min-height:48px;gap:.55rem}
+  .brand img{width:44px;height:44px}
+  .brand b{font-size:1.12rem}
+  .brand small{display:none}
+  .nav-tel{order:2;font-size:1.12rem}
+  .nav-tel span{display:none}
+  .links{order:3;width:100%;justify-content:space-between;border-top:1px solid #eadfce;padding-top:.2rem}
+  .links a{padding:0 .5rem}
+  .links a:first-child{padding-left:0}
+  .hero-grid{display:block;padding-block:1.6rem 2.4rem}
+  .painted{font-size:clamp(3.3rem,19.5vw,5.6rem)}
+  .hero-text{margin-top:1rem}
+  .hero-text p{font-size:1.08rem}
+  .hero-call{margin-top:1.1rem}
+  .call{display:flex;justify-content:space-between;gap:.4rem .8rem;padding:.7rem 1rem}
+  .call b{font-size:1.75rem}
+  .plate{width:86%;margin:2rem 0 0 auto;margin-right:calc(var(--pad) * -1.6)}
+  .plate-cap{display:block;text-align:left;margin-top:.9rem}
+  .board{margin-top:1.8rem;padding:1.1rem 1.1rem 1rem;box-shadow:5px 5px 0 var(--wall-deep)}
+  .board ul{columns:1}
+  .sec-head{display:block}
+  .plates{display:block}
+  .dish{margin-top:2.2rem !important;width:88%}
+  .dish:nth-child(even){margin-left:auto}
+  .dish:first-child{margin-top:0 !important}
+  .cloth-grid,.gord,.lent,.find-grid,.also{display:block}
+  .post{padding-top:1.8rem}
+  .bowl{margin-top:2.5rem;width:82%}
+  .tort{margin-top:1.5rem;width:82%;margin-left:auto}
+  .gord figure{width:70%}
+  .gord > div{margin-top:1.5rem}
+  .lent-ph{margin-top:2rem}
+  .turn{margin:5.5rem auto 4rem 12%}
+  .said-head{display:block}
+  .quotes{display:block}
+  .q{margin-top:2.2rem !important}
+  .q:nth-child(even){margin-left:12%}
+  .find-info{margin-top:2rem}
+  .foot-grid{display:block}
+  .foot-grid > * + *{margin-top:2rem}
+  .mrow,.mrow:nth-child(even){grid-template-columns:2.2rem 1fr;align-items:start}
+  .mrow .dish-ph,.mrow:nth-child(even) .dish-ph{grid-column:2;order:0;width:min(100%,17rem)}
+  .mrow > div:last-child{grid-column:2}
+  .mixtos{grid-template-columns:1fr}
+  .also ul{margin-top:1.5rem}
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:.8rem;min-height:64px;padding:.5rem var(--pad);background:var(--paint);color:var(--ink);text-decoration:none;border-top:3px solid var(--ink)}
+  .callbar small{font:700 .95rem/1.1 var(--font-body)}
+  .callbar b{font:400 1.6rem/1 var(--font-display);white-space:nowrap}
+}
+@media (max-width:359px){
+  .brand b{font-size:1rem}
+  .nav-tel{font-size:1rem}
+  .callbar b{font-size:1.35rem}
+  .call b{font-size:1.5rem}
+  .links a{padding:0 .3rem;font-size:.98rem}
+}
+
+/* ---------- desktop hero: the plate hangs on the wall beside the lettering,
+   so the left column keeps its own rhythm (no stretched rows) ---------- */
+@media (min-width:1024px){
+  .hero-grid{position:relative;grid-template-rows:auto auto auto auto;min-height:44rem}
+  .plate{position:absolute;top:clamp(2.2rem,6vh,4.5rem);right:calc(var(--pad) * .4);width:min(36vw,31rem);margin-right:0;grid-column:auto;grid-row:auto}
+  .plate-cap{position:absolute;right:var(--pad);top:calc(clamp(2.2rem,6vh,4.5rem) + min(36vw,31rem) * 1.2 + 1rem);margin-top:0;max-width:min(36vw,24rem)}
+  .board{grid-column:1 / span 7}
+}
