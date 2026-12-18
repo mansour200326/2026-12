@@ -1,0 +1,343 @@
+/* Dude With Food · Haughton, LA. Concept by Websmith.
+   Design is this site's own: palette from their red/blue/black sticker on the wooden board,
+   type = Erode (display) + Satoshi (text). Motion comes only from shared/motion.js. */
+
+:root{
+  --paper:#fcfbf9;      /* near-white, the sticker's white */
+  --ink:#16130f;        /* sticker black */
+  --char:#1d1915;       /* dark section: the log */
+  --red:#d2361b;        /* DUDE red-orange */
+  --red-ink:#b02a12;    /* red for text on paper (AA) */
+  --blue:#1d48c4;       /* the paint splash blue */
+  --board:#8a4a24;      /* cutting board brown (lines, details only) */
+  --muted:#5b534b;
+  --line:#e3ddd5;
+  --display:"Erode", Georgia, serif;
+  --text:"Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(1.1rem, 4vw, 3.5rem);
+}
+
+html{scroll-behavior:auto}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{height:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+.skip{background:var(--ink);color:#fff;padding:.7rem 1rem;text-decoration:none;font-weight:700}
+
+/* ---------- header ---------- */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1.5rem;padding:.55rem var(--pad);background:rgba(252,251,249,.96);border-bottom:1px solid var(--line)}
+.brand{font:700 1.3rem/44px var(--display);text-decoration:none;letter-spacing:-.01em;display:inline-block;min-height:44px;margin-right:auto;white-space:nowrap}
+.brand i{font-style:italic;font-weight:500}
+.nav ul{display:flex;gap:.25rem;list-style:none}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;text-decoration:none;font-weight:500;background:linear-gradient(currentColor,currentColor) left calc(100% - 10px)/0 2px no-repeat;transition:background-size .25s var(--ease)}
+.nav ul a[aria-current="page"]{background-size:calc(100% - 1.6rem) 2px;background-position:.8rem calc(100% - 10px)}
+.nav .tel{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:3px;white-space:nowrap;transition:background-color .2s}
+.nav .tel svg{width:16px;height:16px}
+@media (hover:hover) and (pointer:fine){
+  .nav ul a:hover{background-size:calc(100% - 1.6rem) 2px;background-position:.8rem calc(100% - 10px)}
+  .nav .tel:hover{background:var(--red)}
+}
+
+/* ---------- hero (A1 editorial: type left, photo bleeding off the right) ---------- */
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;min-height:calc(100svh - 61px);padding-left:var(--pad);overflow:hidden}
+.hero-text{grid-column:1 / span 6;align-self:center;padding:2.2rem 0 2.4rem;position:relative;z-index:2}
+.hero .where{font-size:1.0625rem;color:var(--muted);margin-bottom:1.4rem}
+.hero .where a{text-decoration-color:var(--line);text-underline-offset:4px}
+.wordmark{font:700 clamp(4.2rem,11.4vw,11.5rem)/.84 var(--display);letter-spacing:-.035em;color:var(--ink);margin-left:-.04em}
+.wordmark .wd{white-space:nowrap}
+.wordmark .with{font-style:italic;font-weight:500}
+.hero-copy{margin-top:1.6rem;max-width:30rem}
+.hero-copy .lede{font:500 clamp(1.3rem,1.9vw,1.7rem)/1.3 var(--display)}
+.hero-copy .lede + p{margin-top:.8rem;color:var(--muted)}
+.call{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin-top:2rem}
+.btn-call{display:inline-flex;flex-direction:column;justify-content:center;min-height:64px;padding:.7rem 1.4rem .75rem;background:var(--red);color:#fff;text-decoration:none;border-radius:3px;box-shadow:0 0 0 0 var(--ink);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.btn-call small{font-size:.875rem;font-weight:500;opacity:.92}
+.btn-call b{font:700 1.45rem/1.15 var(--text);letter-spacing:.01em}
+.more{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-weight:700;text-decoration:none;border-bottom:2px solid currentColor}
+.more span{transition:transform .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .btn-call:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 0 var(--ink)}
+  .more:hover span{transform:translateX(5px)}
+}
+
+.hero-photo{grid-column:7 / -1;position:relative;overflow:hidden;background:var(--char);animation:wipe 1.1s var(--ease) .1s both}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+.hero-photo figcaption{position:absolute;left:1rem;bottom:1rem;background:var(--paper);color:var(--ink);font-size:.9375rem;padding:.45rem .75rem;border-radius:2px;max-width:calc(100% - 2rem)}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+
+/* sticker that drifts as the hero passes (their phrase, set like their board sticker) */
+.sticker{position:absolute;z-index:3;width:9.5rem;height:9.5rem;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;font:700 1.15rem/1.05 var(--display);box-shadow:0 0 0 5px var(--paper),0 0 0 7px var(--ink);padding:1rem}
+.hero .sticker{left:calc(58.33% - 4.2rem);top:15%}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--ink);color:var(--paper);padding:1rem 0;font:500 clamp(1.15rem,2vw,1.6rem)/1 var(--display)}
+.marquee span{padding-right:1rem}
+.marquee em{font-style:normal;color:#ff7a5c;padding:0 .8rem}
+
+/* ---------- statement ---------- */
+.statement{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;padding:clamp(4rem,10vw,8.5rem) var(--pad)}
+.statement .label{grid-column:1 / span 3;font-weight:700;padding-top:.6rem}
+.statement .big{grid-column:4 / -1;font:500 clamp(1.7rem,3.6vw,3.3rem)/1.18 var(--display);letter-spacing:-.015em}
+.statement .big q{quotes:none;font-style:italic}
+.statement .sign{grid-column:4 / -1;margin-top:1.6rem;color:var(--muted)}
+
+/* ---------- the board: dated specials log (dark) ---------- */
+.log{background:var(--char);color:#f4efe9;padding:clamp(4rem,9vw,7rem) var(--pad)}
+.log-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;align-items:end;margin-bottom:3rem}
+.log-head h2{grid-column:1 / span 7;font:700 clamp(3rem,7vw,6.5rem)/.9 var(--display);letter-spacing:-.03em}
+.log-head p{grid-column:8 / -1;color:#cfc6bc;max-width:28rem}
+.log-head a{color:#fff;text-underline-offset:4px}
+.entry{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;padding:2.2rem 0;border-top:1px solid #3d3630}
+.entry time{grid-column:1 / span 2;font:600 1.15rem/1.2 var(--display);color:#ff8e74}
+.entry .what{grid-column:3 / span 4}
+.entry h3{font:700 clamp(1.6rem,2.6vw,2.4rem)/1.05 var(--display);letter-spacing:-.01em}
+.entry .what p{margin-top:.8rem;color:#d9d1c8}
+.entry .pics{grid-column:7 / -1;display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.entry .pics.one{grid-template-columns:1fr}
+.entry .pics.one figure{width:72%}
+.entry .pics.one .ph img{aspect-ratio:4/5}
+.entry .pics figure:nth-child(2){margin-top:3.5rem}
+.entry .pics.three{grid-template-columns:1.2fr 1fr 1fr}
+.entry .pics.three figure:nth-child(2){margin-top:2.5rem}
+.entry .pics.three figure:nth-child(3){margin-top:0}
+.ph{overflow:hidden;border-radius:2px}
+.ph img{background:#2a2420;border-radius:2px}
+.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .3s var(--ease)}
+@media (hover:hover) and (pointer:fine){ .ph:hover img{transform:scale(1.04)} }
+.log .call-row{margin-top:2.5rem;padding-top:2rem;border-top:1px solid #3d3630;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center}
+.log .call-row p{font:500 1.35rem/1.3 var(--display)}
+.log .more{color:#fff}
+
+/* ---------- ways to get it: ruled rows ---------- */
+.ways{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;padding:clamp(4rem,9vw,7rem) var(--pad)}
+.ways h2{grid-column:1 / span 4;font:700 clamp(2.4rem,4.6vw,4.2rem)/.95 var(--display);letter-spacing:-.02em;align-self:start;position:sticky;top:6rem}
+.ways ol{grid-column:6 / -1;list-style:none;border-top:2px solid var(--ink)}
+.ways li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.ways li b{font:700 1.5rem/1.2 var(--display)}
+.ways li span.n{font:600 1rem/1.9 var(--display);color:var(--red-ink)}
+.ways li p{color:var(--muted);margin-top:.25rem}
+
+/* ---------- proof: real numbers set big + a real review ---------- */
+.proof{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;padding:0 var(--pad) clamp(4rem,9vw,7rem)}
+.proof .num{grid-column:1 / span 5;font:700 clamp(6rem,15vw,13rem)/.8 var(--display);letter-spacing:-.05em;color:var(--red)}
+.proof .num small{display:block;font:500 1.125rem/1.4 var(--text);letter-spacing:0;color:var(--ink);margin-top:1.2rem;max-width:20rem}
+.proof blockquote{grid-column:7 / -1;align-self:end;border-left:3px solid var(--blue);padding-left:1.5rem}
+.proof blockquote p{font:500 clamp(1.5rem,2.6vw,2.2rem)/1.25 var(--display)}
+.proof blockquote footer{margin-top:1rem;color:var(--muted);font-size:1rem}
+.proof blockquote a{text-underline-offset:3px}
+
+/* ---------- blue flood: call it in ---------- */
+.callband{background:var(--blue);color:#fff;padding:clamp(4rem,9vw,7rem) var(--pad);position:relative;overflow:hidden}
+.callband h2{font:700 clamp(3.4rem,10vw,9rem)/.88 var(--display);letter-spacing:-.04em}
+.callband .bignum{display:inline-flex;align-items:center;min-height:44px;margin-top:1.6rem;font:600 clamp(1.8rem,5vw,4rem)/1.1 var(--display);color:#fff;text-decoration:none;background:linear-gradient(#fff,#fff) left bottom/0 3px no-repeat;transition:background-size .25s var(--ease)}
+.callband p{margin-top:1.4rem;max-width:34rem;font-size:1.125rem;color:#e6ebff}
+.callband .sticker{right:clamp(1rem,8vw,8rem);top:22%;background:var(--red);box-shadow:0 0 0 5px var(--blue),0 0 0 7px #fff}
+@media (hover:hover) and (pointer:fine){ .callband .bignum:hover{background-size:100% 3px} }
+
+/* ---------- find us ---------- */
+.find{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;padding:clamp(4rem,9vw,7rem) var(--pad)}
+.find .info{grid-column:1 / span 5}
+.find h2{font:700 clamp(2.4rem,4.6vw,4.2rem)/.95 var(--display);letter-spacing:-.02em;margin-bottom:2rem}
+.find dl{display:grid;grid-template-columns:7.5rem 1fr;border-top:2px solid var(--ink)}
+.find dt,.find dd{padding:1rem 0;border-bottom:1px solid var(--line)}
+.find dt{font-weight:700}
+.find dd a{display:inline-flex;align-items:center;min-height:44px;margin:-.6rem 0;text-underline-offset:4px}
+.find .map{grid-column:7 / -1;min-height:420px;border:2px solid var(--ink);border-radius:2px;overflow:hidden;background:#e9e4dd}
+.find .map iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:grayscale(.35)}
+
+/* ---------- footer ---------- */
+.foot{background:var(--ink);color:#e9e3dc;padding:4rem var(--pad) 2rem}
+.foot .top{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;row-gap:2rem}
+.foot .name{grid-column:1 / span 5;font:700 clamp(2.4rem,5vw,4.2rem)/.9 var(--display);letter-spacing:-.03em;color:#fff}
+.foot .name i{font-weight:500}
+.foot .col{grid-column:span 2}
+.foot .col:first-of-type{grid-column:7 / span 2}
+.foot h3{font:600 1rem/1.4 var(--text);color:#a89f95;margin-bottom:.6rem}
+.foot ul{list-style:none}
+.foot li a,.foot address a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#fff}
+.foot address{font-style:normal;line-height:1.5}
+.foot .note{margin-top:3rem;padding-top:1.4rem;border-top:1px solid #3a342e;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 2rem;color:#a89f95;font-size:.9375rem}
+@media (hover:hover) and (pointer:fine){ .foot li a:hover,.foot address a:hover{text-decoration:underline;text-underline-offset:4px} }
+
+/* ---------- inner pages ---------- */
+.page-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;padding:clamp(3rem,7vw,6rem) var(--pad) clamp(2.5rem,5vw,4rem);border-bottom:2px solid var(--ink)}
+.page-head h1{grid-column:1 / span 8;font:700 clamp(3.4rem,9vw,8.5rem)/.86 var(--display);letter-spacing:-.04em}
+.page-head h1 i{font-weight:500}
+.page-head .side{grid-column:9 / -1;align-self:end}
+.page-head .side p{color:var(--muted);margin-bottom:1.2rem}
+
+.menu-sec{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;padding:clamp(3rem,7vw,5.5rem) var(--pad);border-bottom:1px solid var(--line)}
+.menu-sec .aside{grid-column:1 / span 4}
+.menu-sec .aside h2{font:700 clamp(2.2rem,4vw,3.6rem)/.95 var(--display);letter-spacing:-.02em}
+.menu-sec .aside p{margin-top:1rem;color:var(--muted);max-width:22rem}
+.menu-sec .aside figure{margin-top:2rem;max-width:22rem}
+.menu-sec .aside figcaption{font-size:.9375rem;color:var(--muted);margin-top:.5rem}
+.menu-sec .body{grid-column:6 / -1}
+.menu-sec .body .rows{grid-column:auto}
+.menu-sec .rows{grid-column:6 / -1;list-style:none;border-top:2px solid var(--ink)}
+.menu-sec .rows li{padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.menu-sec .rows h3{font:700 1.5rem/1.2 var(--display)}
+.menu-sec .rows h3 small{font:500 .9375rem/1 var(--text);color:var(--red-ink);margin-left:.5rem;white-space:nowrap}
+.menu-sec .rows p{color:var(--muted);margin-top:.3rem;max-width:40rem}
+.menu-sec .act{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center}
+.btn-dark{display:inline-flex;align-items:center;min-height:48px;padding:0 1.2rem;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:3px;transition:background-color .2s}
+@media (hover:hover) and (pointer:fine){ .btn-dark:hover{background:var(--red)} }
+.menu-sec.dark{background:var(--char);color:#f4efe9;border-bottom:0}
+.menu-sec.dark .aside p,.menu-sec.dark .rows p,.menu-sec.dark .aside figcaption{color:#cfc6bc}
+.menu-sec.dark .rows{border-top-color:#f4efe9}
+.menu-sec.dark .rows li{border-bottom-color:#3d3630}
+.menu-sec.dark .rows h3 small{color:#ff8e74}
+.menu-sec.dark .more{color:#fff}
+
+.story{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;padding:clamp(3rem,7vw,6rem) var(--pad)}
+.story .copy{grid-column:1 / span 5}
+.story .copy p{font-size:1.125rem;margin-bottom:1.1rem;max-width:34rem}
+.story .copy p:first-child{font:500 clamp(1.5rem,2.4vw,2rem)/1.3 var(--display)}
+.story figure{grid-column:7 / -1}
+.story figure img{width:100%;border-radius:2px}
+.story figcaption{margin-top:.6rem;color:var(--muted);font-size:.9375rem}
+.pair{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;padding:0 var(--pad) clamp(3rem,7vw,6rem)}
+.pair figure:first-child{grid-column:2 / span 5}
+.pair figure:last-child{grid-column:8 / span 4;margin-top:6rem}
+.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.pair figcaption{margin-top:.6rem;color:var(--muted);font-size:.9375rem}
+
+/* ---------- tablet ---------- */
+@media (max-width:1023px){
+  .hero-text{grid-column:1 / span 7}
+  .hero-photo{grid-column:8 / -1}
+  .hero .sticker{display:none}
+  .entry time{grid-column:1 / -1;margin-bottom:.8rem}
+  .entry .what{grid-column:1 / span 5}
+  .entry .pics{grid-column:6 / -1}
+}
+
+/* ---------- phones ---------- */
+@media (max-width:767px){
+  body{font-size:1rem}
+  .nav{gap:.5rem;padding:.4rem 1rem;flex-wrap:wrap}
+  .brand{font-size:1.15rem}
+  .nav nav{order:3;width:100%}
+  .nav ul{margin:0 -.8rem}
+  .nav .tel{padding:0 .8rem}
+  .nav .tel .lbl{display:none}
+  .hero{display:flex;flex-direction:column;min-height:0;padding:0}
+  .hero-text{display:contents}
+  .hero .where{order:1;padding:1.3rem 1.1rem 0}
+  .wordmark{order:2;padding:0 1.1rem .35rem}
+  .hero-photo{order:3;margin-top:1rem}
+  .hero-copy{order:4;padding:0 1.1rem 2rem}
+  .hero .where{margin-bottom:1rem;font-size:1rem}
+  .wordmark{font-size:clamp(3.4rem,17vw,5.4rem)}
+  .hero-copy{margin-top:1.3rem}
+  .call{margin-top:1.4rem}
+  .btn-call{width:100%}
+  .hero-photo{height:48svh;min-height:300px;max-height:480px}
+  .hero-photo figcaption{font-size:.875rem;left:.6rem;bottom:.6rem}
+  .statement,.log-head,.entry,.ways,.proof,.find,.foot .top,.page-head,.menu-sec,.story,.pair{display:block}
+  .statement .label{margin-bottom:1rem}
+  .log-head p{margin-top:1.2rem}
+  .entry .what{margin-bottom:1.4rem}
+  .entry .pics figure:nth-child(2){margin-top:2rem}
+  .entry .pics.three{grid-template-columns:1fr 1fr}
+  .entry .pics.three figure:nth-child(3){display:none}
+  .entry .pics.one figure{width:78%}
+  .ways h2{position:static;margin-bottom:1.6rem}
+  .proof blockquote{margin-top:2.5rem}
+  .callband .sticker{position:relative;right:auto;top:auto;margin:0 0 2rem auto;width:7.5rem;height:7.5rem;font-size:.95rem}
+  .find .map{margin-top:2.5rem;min-height:320px}
+  .find .map iframe{min-height:320px}
+  .find dl{grid-template-columns:6rem 1fr}
+  .foot .col{margin-top:1.6rem}
+  .page-head .side{margin-top:1.6rem}
+  .menu-sec .rows{margin-top:2rem}
+  .menu-sec .body{margin-top:0}
+  .menu-sec .aside figure{max-width:none}
+  .story figure{margin-top:2rem}
+  .pair figure:last-child{margin-top:2rem;width:75%;margin-left:auto}
+}
+@media (max-width:360px){
+  .brand{font-size:1.02rem}
+  .nav .tel{padding:0 .6rem;font-size:.95rem}
+}
+
+/* ---------- reduced motion: no wipe, no transitions ---------- */
+@media (prefers-reduced-motion:reduce){
+  .hero-photo{animation:none}
+  *,*::before,*::after{transition:none!important}
+}
+
+/* landscape photos keep their own ratio */
+.story .ph img,.menu-sec .aside .ph img{aspect-ratio:auto}
+
+/* inline links: keep a 24px+ hit area */
+main p a,.where a,.proof footer a,.callband p a{padding:.2rem 0}
+.map-link{grid-column:7 / -1;margin-top:.8rem;justify-self:start}
+@media (max-width:767px){ .map-link{display:inline-flex} }
+
+/* =====================================================================
+   Round 2 (Fannan fixes, 2026-12-18)
+   ===================================================================== */
+
+/* fix 1: line masks from the engine's .split must not clip descenders (g, y) or tall ascenders.
+   Pad each mask and pull it back with a negative margin, so layout is unchanged. */
+.split > *{position:relative;top:-.14em;padding:.14em 0 .24em;margin-bottom:-.38em}
+/* desktop hero: size the wordmark by height too, so address, name, copy and call fit one screen */
+@media (min-width:768px){
+  .wordmark{font-size:clamp(4.2rem,min(11.4vw,15.5vh),11.5rem)}
+  .hero-text{padding:1.6rem 0 2rem}
+  .hero .where{margin-bottom:1rem}
+  .hero-copy{margin-top:1.4rem}
+  .hero-photo img{position:absolute;inset:0}
+}
+
+/* fix 3 + 4: solid header, visible from the first frame (engine intro tweens .nav from opacity 0;
+   a stylesheet !important wins over the inline tween, so no engine edit). */
+.nav{background:var(--paper);opacity:1!important;transform:none!important}
+
+/* fix 5: desktop hero, CTA straight under the copy, darker and larger sub-paragraph */
+.hero-copy .lede + p{color:#4a4440;font-size:1.0625rem}
+.hero-copy .call{margin-top:2rem}
+
+/* fix 6: services, 2018 lunch burgers fill the Burgers column */
+.board18{margin-top:2.6rem}
+.board18-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1rem;padding-bottom:.8rem;border-bottom:2px solid var(--ink);font:700 1.35rem/1.2 var(--display)}
+.board18-label span{font:500 .9375rem/1.4 var(--text);color:var(--muted)}
+.board18 ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
+.board18 li{padding:.85rem 0;border-bottom:1px solid var(--line);font:600 1.2rem/1.3 var(--display)}
+.board18-note{margin-top:1rem;color:var(--muted)}
+
+@media (max-width:767px){
+  /* fix 3: one-row header, 56px: brand, Menu, About, icon tel (Home is the brand link) */
+  .nav{flex-wrap:nowrap;gap:.15rem;padding:.3rem .6rem .3rem 1rem}
+  .nav nav{order:0;width:auto}
+  .nav ul{margin:0;gap:0}
+  .nav li.home{display:none}
+  .nav ul a{padding:0 .55rem}
+  .nav ul a[aria-current="page"]{background-size:calc(100% - 1.1rem) 2px;background-position:.55rem calc(100% - 10px)}
+  .nav .tel{width:44px;height:44px;justify-content:center;padding:0;margin-left:.25rem}
+  .nav .tel .num{display:none}
+  .nav .tel svg{width:20px;height:20px}
+
+  /* fix 2: copy and the call button come before the photo, so the call sits in the first screen */
+  .hero-copy{order:3;padding-bottom:1.6rem}
+  .hero-copy .lede + p{font-size:1.0625rem}
+  .wordmark{font-size:clamp(4.6rem,25vw,7.5rem)}
+  .hero-photo{order:4;margin-top:0;height:auto;min-height:0;max-height:none;background:none}
+  .hero-photo img{height:52svh;min-height:300px;max-height:480px}
+
+  /* fix 10: caption sits under the photo, muted */
+  .hero-photo figcaption{position:relative;z-index:1;left:auto;bottom:auto;max-width:none;background:var(--paper);padding:.6rem 1.1rem 0;color:var(--muted);font-size:.875rem;border-radius:0}
+
+  .board18 ol{grid-template-columns:1fr}
+}
+@media (max-width:360px){
+  .nav{padding-left:.75rem}
+  .nav ul a{padding:0 .4rem}
+  .nav ul a[aria-current="page"]{background-size:calc(100% - .8rem) 2px;background-position:.4rem calc(100% - 10px)}
+}
+/* r2 extra: the trailer photo and intro stay in view beside the long 2018 list (desktop only) */
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){
+  .menu-sec.dark .aside{position:sticky;top:5.5rem;align-self:start}
+}
