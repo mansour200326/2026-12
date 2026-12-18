@@ -1,0 +1,235 @@
+/* Mariscos Pacifico, Laredo TX. Design concept by Websmith.
+   Everything here is taken from their logo: black ground, a sunset disc (yellow to orange to red),
+   a red ribbon with white serif caps, palm green. Motion lives in shared/motion.js only. */
+
+:root{
+  --sal:#fffaf1;        /* flat warm white, no gradient */
+  --tinta:#15100c;      /* logo black */
+  --rojo:#c8251a;       /* ribbon red */
+  --sol:#ffbf1f;        /* top of the sun */
+  --naranja:#f47a1a;    /* middle of the sun */
+  --palma:#0f6a36;      /* palm green */
+  --pad:clamp(1.15rem,4vw,4rem);
+  --rule:2px solid var(--tinta);
+  --display:"Rozha One","Georgia",serif;
+  --body:"Onest","Helvetica Neue",Arial,sans-serif;
+  --label:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
+}
+
+html{scroll-behavior:auto}
+body{background:var(--sal);color:var(--tinta);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(2.5rem,6.4vw,5.6rem)}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.on-dark :focus-visible,.top .tel:focus-visible{outline-color:var(--sol)}
+.skip:focus{background:var(--tinta);color:var(--sal);padding:.8rem 1rem}
+.label{font:700 1.25rem/1 var(--label);letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- header: ruled cells, like a counter ticket ---------- */
+.top{display:grid;grid-template-columns:1fr auto;border-bottom:var(--rule);background:var(--sal);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:.7rem;padding:.55rem var(--pad);text-decoration:none;min-height:64px}
+.brand img{width:52px;height:52px;border-radius:50%;flex:none}
+.brand b{font:400 1.35rem/1 var(--display)}
+.brand small{display:block;font:700 .95rem/1.1 var(--label);letter-spacing:.08em;text-transform:uppercase;margin-top:.2rem}
+.top .tel{display:flex;align-items:center;justify-content:center;padding:0 1.2rem;background:var(--rojo);color:#fff;font:700 1.05rem/1 var(--body);text-decoration:none;white-space:nowrap;border-left:var(--rule);min-height:48px}
+.top .tel{grid-row:1;grid-column:2}
+.links{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,1fr);border-top:var(--rule);list-style:none}
+.links a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 .4rem;text-decoration:none;font:700 1.2rem/1 var(--label);letter-spacing:.06em;text-transform:uppercase;text-align:center;transition:background-color .2s,color .2s}
+.links li+li a{border-left:var(--rule)}
+.links a[aria-current="page"]{background:var(--tinta);color:var(--sal)}
+@media (min-width:900px){
+  .top{grid-template-columns:auto 1fr auto}
+  .links{grid-column:auto;grid-row:1;grid-column-start:2;border-top:0;border-left:var(--rule);grid-template-columns:repeat(4,auto);justify-content:start}
+  .links a{padding:0 1.5rem;height:100%;min-height:68px}
+  .links li:last-child a{border-right:var(--rule)}
+  .top .tel{padding:0 1.8rem;font-size:1.15rem;grid-column:3}
+}
+@media (hover:hover) and (pointer:fine){
+  .links a:not([aria-current="page"]):hover{background:var(--sol)}
+  .top .tel:hover{background:var(--tinta)}
+}
+.top .tel{transition:background-color .2s}
+
+/* ---------- hero: text slab + black slab with the sun ---------- */
+.hero{display:grid;border-bottom:var(--rule);overflow:hidden}
+.hero-text{padding:clamp(1.6rem,5vw,4.5rem) var(--pad) clamp(1.8rem,4vw,3.5rem);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.wordmark{font-size:clamp(3.1rem,16.6vw,6rem);line-height:.92;padding:.06em 0 .1em;letter-spacing:-.015em}
+.slogan{font:400 clamp(1.5rem,3.4vw,2.6rem)/1.05 var(--display);color:var(--rojo);margin-top:.5rem}
+.lede{max-width:33ch;margin-top:1rem;font-size:clamp(1.0625rem,1.35vw,1.25rem)}
+.callbig{display:inline-flex;flex-direction:column;align-self:flex-start;margin-top:1.5rem;text-decoration:none;border:var(--rule);background:var(--sol);padding:.7rem 1.2rem .8rem;min-height:44px;box-shadow:6px 6px 0 var(--tinta);transition:transform .2s,box-shadow .2s}
+.callbig .label{font-size:1.15rem}
+.callbig strong{font:400 clamp(2rem,4.6vw,3.6rem)/1 var(--display);margin-top:.25rem;white-space:nowrap}
+.where{margin-top:1.4rem;font-size:1rem}
+.where a{text-underline-offset:.2em;display:inline-block;padding:.6rem 0}
+.hero-photo{background:var(--tinta);position:relative;padding:clamp(1.5rem,5vw,3.5rem) var(--pad);display:grid;place-items:center;min-width:0}
+.sun{width:min(100%,640px);aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,var(--sol) 0%,var(--naranja) 52%,var(--rojo) 100%);padding:clamp(9px,1.3vw,20px)}
+.disc{width:100%;height:100%;border-radius:50%;overflow:hidden}
+.disc img{width:100%;height:100%;object-fit:cover}
+.hero-photo figcaption{color:var(--sal);margin-top:1rem;font-size:1rem;text-align:left;justify-self:start}
+.hero-photo figcaption b{font:400 1.5rem/1.1 var(--display);display:block;color:var(--sol)}
+@media (min-width:900px){
+  .hero{grid-template-columns:54fr 46fr;min-height:min(86svh,860px)}
+  .wordmark{font-size:clamp(5rem,9.6vw,10.2rem)}
+  .hero-photo{padding-left:0}
+  .sun{width:min(112%,720px);margin-left:-16%;justify-self:start}
+  .hero-photo figcaption{margin-left:4%}
+}
+@media (hover:hover) and (pointer:fine){
+  .callbig:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--tinta)}
+}
+
+/* ---------- marquee of real dish names ---------- */
+.marquee{background:var(--rojo);color:#fff;border-bottom:var(--rule);padding:.7rem 0 .8rem}
+.marquee span{font:400 clamp(1.5rem,3vw,2.3rem)/1 var(--display);padding-right:.5em}
+.marquee i{font-style:normal;color:var(--sol);padding:0 .35em}
+
+/* ---------- their own sentence, on the sun slab ---------- */
+.dicho{background:var(--sol);border-bottom:var(--rule);padding:clamp(3rem,9vw,8rem) var(--pad);display:grid;gap:2rem}
+.dicho .big{font:400 clamp(2rem,5.6vw,5rem)/1.04 var(--display);max-width:17ch}
+.dicho aside{max-width:34ch;align-self:end;border-top:var(--rule);padding-top:1rem}
+.dicho aside p+p{margin-top:.6rem}
+@media (min-width:900px){.dicho{grid-template-columns:1fr auto;align-items:end}}
+
+/* ---------- dishes: uneven tiles ---------- */
+.platos{padding:clamp(3rem,8vw,7rem) var(--pad) clamp(3rem,7vw,6rem)}
+.platos-head{display:grid;gap:1rem;margin-bottom:clamp(2rem,5vw,4rem)}
+.platos-head p{max-width:44ch}
+@media (min-width:900px){.platos-head{grid-template-columns:1.2fr 1fr;align-items:end}}
+.tiles{display:grid;gap:clamp(1.6rem,3vw,2.6rem) clamp(1rem,2.4vw,2.2rem)}
+.plato{min-width:0}
+.plato .ph{overflow:hidden;border:var(--rule);background:var(--tinta)}
+.plato img{width:100%;height:100%;object-fit:cover;aspect-ratio:var(--ar,4/3);transition:transform .25s ease-out}
+.plato h3{font-size:clamp(1.6rem,2.6vw,2.4rem);margin-top:.9rem}
+.plato p{max-width:38ch;margin-top:.35rem}
+.plato .es{font:700 1.15rem/1.15 var(--label);letter-spacing:.05em;text-transform:uppercase;color:var(--rojo);margin-top:.3rem}
+@media (min-width:760px){
+  .tiles{grid-template-columns:repeat(12,1fr)}
+  .t1{grid-column:1/8}
+  .t2{grid-column:8/13;margin-top:5rem}
+  .t3{grid-column:1/5}
+  .t4{grid-column:5/13;align-self:end}
+  .t5{grid-column:2/7}
+  .t6{grid-column:7/13;margin-top:4rem}
+}
+@media (hover:hover) and (pointer:fine){.plato:hover img{transform:scale(1.04)}}
+.more{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;margin-top:clamp(2rem,4vw,3.5rem);font:400 clamp(1.4rem,2.4vw,2rem)/1.1 var(--display);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.22em;text-decoration-color:var(--rojo)}
+.more span{transition:transform .2s}
+@media (hover:hover) and (pointer:fine){.more:hover span{transform:translateX(6px)}.more:hover{text-decoration-color:var(--tinta)}}
+
+/* ---------- the table: wide photo on black ---------- */
+.mesa{background:var(--tinta);color:var(--sal);border-block:var(--rule)}
+.mesa img{width:100%;object-fit:cover;min-height:240px}
+.mesa p{padding:1rem var(--pad) 1.4rem;max-width:70ch}
+
+/* ---------- catering: palm-green slab ---------- */
+.banquetes{background:var(--palma);color:#fff;border-bottom:var(--rule);display:grid;position:relative;overflow:hidden}
+.banquetes .txt{padding:clamp(3rem,7vw,6rem) var(--pad);position:relative;z-index:1;min-width:0}
+.banquetes h2{color:var(--sol);font-size:clamp(2.4rem,5.4vw,4.8rem)}
+.banquetes .sub{margin-top:1rem;max-width:34ch;font-size:1.125rem}
+.banquetes ul{list-style:none;margin-top:1.6rem;border-top:2px solid #fff}
+.banquetes li{border-bottom:2px solid #fff;padding:.7rem 0;font:400 clamp(1.5rem,2.6vw,2.2rem)/1.1 var(--display);display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.banquetes li span{font:400 1rem/1.3 var(--body);text-align:right}
+.banquetes blockquote{margin-top:1.6rem;max-width:36ch;font-size:1.125rem}
+.banquetes blockquote cite{display:block;font-style:normal;font-size:1rem;margin-top:.4rem}
+.banquetes .ph{min-height:300px;border-top:var(--rule);background:var(--tinta)}
+.banquetes .ph img{width:100%;height:100%;object-fit:cover}
+.rayo{position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:var(--sol);z-index:0}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:52px;margin-top:1.8rem;padding:.6rem 1.3rem;background:var(--sol);color:var(--tinta);border:var(--rule);box-shadow:5px 5px 0 var(--tinta);text-decoration:none;font:700 1.0625rem/1.2 var(--body);transition:transform .2s,box-shadow .2s}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--tinta)}}
+@media (min-width:900px){
+  .banquetes{grid-template-columns:5fr 6fr}
+  .banquetes .ph{border-top:0;border-left:var(--rule)}
+}
+
+/* ---------- find us: black slab, ruled cells ---------- */
+.visita{background:var(--tinta);color:var(--sal);padding:clamp(3rem,8vw,7rem) var(--pad)}
+.visita h2{color:var(--sol)}
+.celdas{display:grid;margin-top:clamp(1.8rem,4vw,3rem);border:2px solid var(--sal)}
+.celda{padding:1.2rem 1.2rem 1.4rem;min-width:0}
+.celda+.celda{border-top:2px solid var(--sal)}
+.celda .label{color:var(--sol);margin-bottom:.5rem}
+.celda .grande{font:400 clamp(1.6rem,2.7vw,2.4rem)/1.08 var(--display);overflow-wrap:anywhere}
+.celda a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}
+.celda p+p{margin-top:.4rem}
+@media (min-width:900px){
+  .celdas{grid-template-columns:1.2fr 1fr 1.25fr}
+  .celda+.celda{border-top:0;border-left:2px solid var(--sal)}
+  .celda.ancha{grid-column:1/-1;border-left:0;border-top:2px solid var(--sal)}
+}
+.lugar{display:grid;gap:clamp(1rem,2.4vw,2.2rem);margin-top:clamp(1.6rem,3vw,2.6rem)}
+.lugar figure{min-width:0}
+.lugar img{width:100%;border:2px solid var(--sal)}
+.lugar figcaption{margin-top:.6rem;font-size:1rem}
+.lugar iframe{width:100%;height:clamp(320px,36vw,500px);border:2px solid var(--sal);display:block;filter:grayscale(.2)}
+@media (min-width:900px){.lugar{grid-template-columns:7fr 5fr}}
+
+/* ---------- footer: red slab ---------- */
+/* (header is .top so the engine's intro never hides the phone number) */
+.pie{background:var(--rojo);color:#fff;overflow:hidden;padding:clamp(2.5rem,6vw,5rem) var(--pad) 1.6rem}
+.pie .nombre{font:400 clamp(2.2rem,10.6vw,10.5rem)/.95 var(--display);letter-spacing:-.02em;white-space:nowrap}
+.pie .cols{display:grid;gap:1.6rem;margin-top:2rem;border-top:2px solid #fff;padding-top:1.6rem}
+.pie .label{color:var(--sol);margin-bottom:.3rem}
+.pie ul{list-style:none}
+.pie a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em;overflow-wrap:anywhere}
+.pie .nota{margin-top:2rem;border-top:2px solid #fff;padding-top:1rem;font-size:1rem}
+@media (min-width:760px){.pie .cols{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+.pie :focus-visible{outline-color:#fff}
+
+/* ---------- menu page ---------- */
+.cabeza{background:var(--sol);border-bottom:var(--rule);padding:clamp(2.2rem,6vw,5rem) var(--pad);display:grid;gap:1.6rem}
+.cabeza h1{font-size:clamp(2.9rem,9vw,8rem)}
+.cabeza p{max-width:42ch}
+.cabeza .aviso{border:2px dashed var(--tinta);padding:1rem 1.1rem 1.2rem;align-self:end;max-width:30rem}
+.cabeza .aviso a{display:inline-flex;min-height:44px;align-items:center;font:400 clamp(1.7rem,3vw,2.4rem)/1 var(--display);text-underline-offset:.18em}
+@media (min-width:900px){.cabeza{grid-template-columns:1.5fr 1fr;align-items:end}}
+.saltos{display:flex;flex-wrap:wrap;border-bottom:var(--rule);list-style:none}
+.saltos a{display:flex;align-items:center;min-height:48px;padding:0 1.1rem;border-right:var(--rule);text-decoration:none;font:700 1.2rem/1 var(--label);letter-spacing:.06em;text-transform:uppercase;transition:background-color .2s}
+@media (hover:hover) and (pointer:fine){.saltos a:hover{background:var(--sol)}}
+.carta{padding:0 var(--pad)}
+.grupo{display:grid;gap:1.4rem clamp(1.5rem,4vw,4rem);padding:clamp(2.6rem,6vw,5rem) 0;border-bottom:var(--rule)}
+.grupo:last-child{border-bottom:0}
+.grupo h2{font-size:clamp(2.3rem,5vw,4.4rem)}
+.grupo h2 small{display:block;font:700 1.3rem/1 var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--rojo);margin-top:.5rem}
+.filas{border-top:var(--rule);margin-top:1.4rem}
+.fila{display:grid;gap:.15rem 1.5rem;padding:.8rem 0 .9rem;border-bottom:1px solid var(--tinta)}
+.fila b{font:400 clamp(1.35rem,2.1vw,1.75rem)/1.12 var(--display)}
+.fila span{font-size:1rem}
+@media (min-width:620px){.fila{grid-template-columns:1.1fr 1fr;align-items:baseline}}
+.fotos{display:grid;gap:1rem;align-content:start}
+.fotos figure{min-width:0}
+.fotos .ph{overflow:hidden;border:var(--rule);background:var(--tinta)}
+.fotos img{width:100%;object-fit:cover;aspect-ratio:var(--ar,3/2);transition:transform .25s ease-out}
+.fotos figcaption{font:700 1.1rem/1.2 var(--label);letter-spacing:.05em;text-transform:uppercase;margin-top:.4rem}
+@media (hover:hover) and (pointer:fine){.fotos figure:hover img{transform:scale(1.04)}}
+@media (min-width:900px){
+  .grupo{grid-template-columns:7fr 5fr}
+  .grupo.inv .fotos{order:-1}
+  .fotos{position:sticky;top:1.5rem}
+}
+@media (min-width:480px) and (max-width:899px){.fotos{grid-template-columns:1fr 1fr}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- small phones: the header row must fit 320px ---------- */
+.brand{min-width:0}
+.brand span{min-width:0}
+.pie a{min-width:44px}
+.skip{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:400px){
+  .brand{padding-right:.5rem;gap:.55rem}
+  .brand img{width:46px;height:46px}
+  .brand b{font-size:1.15rem;display:block}
+  .brand small{display:none}
+  .top .tel{padding:0 .75rem;font-size:1rem}
+  .links a{font-size:1.1rem;letter-spacing:.04em}
+}
+
+/* phones: the soup comes first, a smaller sun peeking in from the right, the name right under it */
+@media (max-width:899px){
+  .hero-photo{order:-1;padding:1.2rem var(--pad) 1rem;grid-template-columns:1fr auto;align-items:end;gap:1rem}
+  .hero-photo .sun{width:min(58vw,300px);grid-column:2;grid-row:1}
+  .hero-photo figcaption{grid-column:1;grid-row:1;margin:0;align-self:end;font-size:1rem}
+  .hero-text{padding-top:1.4rem}
+}
