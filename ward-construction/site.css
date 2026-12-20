@@ -1,0 +1,261 @@
+/* Ward Construction · Cynthiana KY · concept by Websmith
+   Archetype A2 Block: slabs in the logo's steel blue and navy, uneven grids between.
+   Type: Big Shoulders Display (condensed, like the stamped steel lettering on their logo) + Public Sans. */
+
+:root{
+  --paper:#f3f5f7;      /* cool galvanised white, not cream */
+  --ink:#0c1a2c;        /* navy from the logo shadow */
+  --steel:#5b6b7d;      /* muted text */
+  --rule:#c9d2dc;       /* light steel rule */
+  --blue:#18417f;       /* the logo's lettering blue, sampled from their banner */
+  --bright:#2f6fe0;     /* the hammer-handle blue, used sparingly */
+  --night:#0a1422;
+  --red:#a8322c;        /* barn red from their red lean-to jobs, one moment only */
+  --f-disp:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+  --f-body:"Public Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(1.15rem,4vw,3.5rem);
+}
+
+html{scroll-behavior:auto}
+body{font-family:var(--f-body);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);overflow-x:hidden}
+a{color:inherit}
+img{height:auto}
+:focus-visible{outline:3px solid var(--bright);outline-offset:3px;border-radius:2px}
+.slab-blue :focus-visible,.slab-night :focus-visible,.hero-slab :focus-visible{outline-color:#fff}
+.skip:focus{background:#fff;color:var(--ink);padding:.6rem 1rem;font-weight:600}
+
+/* ---------- header ---------- */
+.nav{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:1.5rem;padding:.45rem var(--pad);min-height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-height:44px}
+.brand img{width:74px;height:auto}
+.brand span{font-family:var(--f-disp);font-weight:800;font-size:1.35rem;letter-spacing:.01em;line-height:1;text-transform:uppercase}
+.nav nav{margin-left:auto}
+.nav ul{list-style:none;display:flex;gap:.25rem}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;text-decoration:none;font-weight:600;font-size:.95rem}
+.nav ul a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--bright)}
+.nav .tel{display:inline-flex;align-items:center;min-height:44px;padding:0 1.05rem;background:var(--blue);color:#fff;
+  text-decoration:none;font-family:var(--f-disp);font-weight:800;font-size:1.3rem;letter-spacing:.02em}
+
+/* ---------- hero: blue slab + photo slab (60/40) ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:calc(100svh - 64px);background:var(--blue);color:#fff;overflow:hidden}
+.hero-slab{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;padding:clamp(1.5rem,4vw,3.5rem) var(--pad) clamp(1.5rem,3vw,2.5rem)}
+.wordmark{white-space:nowrap;font-family:var(--f-disp);font-weight:900;font-size:clamp(6rem,19.5vw,19rem);margin-bottom:clamp(1.2rem,2.5vw,2.2rem);line-height:.8;letter-spacing:-.01em;text-transform:uppercase;margin-left:-.04em}
+.wordmark .dot{color:var(--bright)}
+.hero h1{font-family:var(--f-body);font-weight:600;font-size:clamp(1.3rem,2.3vw,2rem);line-height:1.25;max-width:24ch}
+.hero-copy p{margin-top:.9rem;max-width:42ch;color:#d5e0f2}
+.call{display:inline-flex;align-items:center;gap:.9rem;margin-top:1.6rem;min-height:56px;padding:.35rem 1.35rem .35rem .35rem;
+  background:#fff;color:var(--blue);text-decoration:none}
+.call b{display:grid;place-items:center;width:48px;height:48px;background:var(--blue);color:#fff}
+.call b svg{width:22px;height:22px}
+.call span{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1;letter-spacing:.02em}
+.call small{display:block;font-family:var(--f-body);font-size:.82rem;font-weight:600;color:var(--steel);letter-spacing:0}
+.hero-index{display:grid;grid-template-columns:repeat(3,auto);gap:.15rem 2rem;justify-content:start;font-size:.95rem;color:#d5e0f2;border-top:1px solid rgba(255,255,255,.28);padding-top:1rem}
+.hero-index dt{color:#fff;font-weight:600}
+.hero-index dd a{text-decoration:none;display:inline-flex;min-height:24px}
+.hero-photo{position:relative;overflow:hidden;background:var(--night)}
+.hero-photo .scene{position:absolute;inset:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.hero-photo figcaption{position:absolute;left:0;bottom:0;background:#fff;color:var(--ink);font-size:.85rem;padding:.55rem .9rem;max-width:80%}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--night);color:#fff;padding:1rem 0;border-top:4px solid var(--bright)}
+.marquee span{font-family:var(--f-disp);font-weight:800;font-size:clamp(1.6rem,3vw,2.4rem);text-transform:uppercase;letter-spacing:.02em;padding-right:1rem}
+.marquee i{font-style:normal;color:var(--bright);padding:0 .9rem}
+
+/* ---------- intro: statement + columns ---------- */
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);padding:clamp(4rem,10vw,8rem) var(--pad);align-items:end}
+.intro .big{font-family:var(--f-disp);font-weight:800;font-size:clamp(3rem,8vw,7.5rem);line-height:.9;text-transform:uppercase}
+.intro .big q{quotes:"\201C" "\201D"}
+.intro .who{font-size:1.05rem;max-width:46ch}
+.intro .who p+p{margin-top:1rem}
+.intro .who .sig{font-weight:600}
+.intro .who .sig a{display:inline-block;padding:.6rem 0;margin:-.6rem 0}
+.side-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.85rem;color:var(--steel);font-weight:600}
+
+/* ---------- section heads ---------- */
+.head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.head h2{font-family:var(--f-disp);font-weight:900;font-size:clamp(3rem,7vw,6rem);line-height:.88;text-transform:uppercase}
+.head p{max-width:38ch;color:inherit;opacity:.85}
+
+/* ---------- work: uneven block grid on night slab ---------- */
+.slab-night{background:var(--night);color:#e8eef6;padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(.6rem,1.2vw,1rem)}
+.work figure{position:relative;overflow:hidden;background:#13233a}
+.work img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;transition:transform .25s var(--ease)}
+.work figcaption{padding:.6rem 0 0;font-size:.9rem;color:#b9c6d6}
+.work figcaption b{color:#fff;font-weight:600;display:block;font-size:1rem}
+.w-a{grid-column:1/8;grid-row:span 2}
+.w-a img{aspect-ratio:auto;height:calc(100% - 3.6rem)}
+.w-b{grid-column:8/13}
+.w-c{grid-column:8/13}
+.w-d{grid-column:1/5}
+.w-e{grid-column:5/9}
+.w-f{grid-column:9/13}
+.w-g{grid-column:1/6}
+.w-h{grid-column:6/13}
+.w-h img{aspect-ratio:16/10}
+.w-g img{aspect-ratio:16/10}
+.work-more{margin-top:2.5rem;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center}
+.link-line{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;text-decoration:none;
+  background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s var(--ease)}
+.link-line .arr{transition:transform .2s var(--ease)}
+
+/* ---------- steps: from the ground up ---------- */
+.steps{padding:clamp(4rem,9vw,7rem) var(--pad)}
+.steps ol{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:.8rem}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--f-disp);font-weight:900;font-size:2.2rem;line-height:1;color:var(--bright);display:block;margin-bottom:.6rem}
+.steps li:nth-child(even){margin-top:3rem}
+.steps img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.steps h3{font-family:var(--f-disp);font-weight:800;font-size:1.5rem;text-transform:uppercase;line-height:1;margin:.75rem 0 .35rem}
+.steps p{font-size:.95rem;color:var(--steel)}
+.steps .note{margin-top:2rem;font-size:.9rem;color:var(--steel);max-width:60ch}
+
+/* ---------- concrete pumping: the flooded blue slab ---------- */
+.slab-blue{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch}
+.pump-copy{padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+.pump-copy .logo-chip{display:inline-block;background:#fff;padding:.6rem .9rem;margin-bottom:2rem}
+.pump-copy .logo-chip img{width:190px;height:auto}
+.pump-copy h2{font-family:var(--f-disp);font-weight:900;font-size:clamp(3rem,7vw,6.2rem);line-height:.88;text-transform:uppercase}
+.pump-copy p{margin-top:1.2rem;max-width:40ch;color:#dce6f5}
+.pump-copy .call{margin-top:2rem}
+.pump-photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.3fr 1fr;gap:4px;background:var(--blue)}
+.pump-photos figure{overflow:hidden;position:relative}
+.pump-photos figure:first-child{grid-column:1/3}
+.pump-photos img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- services list (home) ---------- */
+.list{padding:clamp(4rem,9vw,7rem) var(--pad)}
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:4rem minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:1rem 2rem;align-items:center;padding:1.15rem 0;border-bottom:1px solid var(--rule);text-decoration:none;min-height:44px}
+.row .n{font-family:var(--f-disp);font-weight:800;font-size:1.4rem;color:var(--steel)}
+.row h3{font-family:var(--f-disp);font-weight:800;font-size:clamp(1.9rem,3.6vw,3rem);line-height:.95;text-transform:uppercase}
+.row p{color:var(--steel);font-size:.98rem}
+.row .arr{font-size:1.5rem;transition:transform .2s var(--ease)}
+
+/* ---------- contact ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-top:1px solid var(--rule);background:#fff}
+.contact-copy{padding:clamp(3.5rem,8vw,6rem) var(--pad)}
+.contact h2{font-family:var(--f-disp);font-weight:900;font-size:clamp(3rem,7vw,6rem);line-height:.88;text-transform:uppercase}
+.contact .bignum{display:inline-block;margin-top:1.5rem;font-family:var(--f-disp);font-weight:900;font-size:clamp(2.6rem,6.4vw,6.2rem);line-height:1;padding:.1em 0;white-space:nowrap;color:var(--blue);text-decoration:none;letter-spacing:.01em;
+  background:linear-gradient(var(--bright),var(--bright)) 0 100%/0 6px no-repeat;transition:background-size .25s var(--ease)}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.5rem;margin-top:2rem;max-width:34rem}
+.contact dt{font-weight:600}
+.contact dd a{display:inline-flex;align-items:center;min-height:44px;word-break:break-all}
+.contact dd{display:flex;align-items:center;min-height:44px}
+.map{min-height:420px;position:relative;background:var(--rule)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35)}
+
+/* ---------- footer ---------- */
+.foot{background:var(--night);color:#c4d0de;padding:clamp(3rem,6vw,4.5rem) var(--pad) 2rem;font-size:.95rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.foot .fname{font-family:var(--f-disp);font-weight:900;font-size:clamp(2.6rem,5vw,4rem);line-height:.9;color:#fff;text-transform:uppercase}
+.foot h3{color:#fff;font-size:1rem;margin-bottom:.4rem}
+.foot ul{list-style:none}
+.foot li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.foot .concept{margin-top:3rem;padding-top:1.2rem;border-top:1px solid #22344d;font-size:.85rem;color:#8fa0b5}
+
+/* ---------- services page ---------- */
+.page-head{background:var(--blue);color:#fff;padding:clamp(3rem,8vw,6rem) var(--pad) clamp(2rem,5vw,3.5rem);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2rem;align-items:end}
+.page-head h1{font-family:var(--f-disp);font-weight:900;font-size:clamp(4.2rem,13vw,12rem);line-height:.82;text-transform:uppercase}
+.page-head p{color:#dce6f5;max-width:40ch}
+.page-head .call{margin-top:1.2rem}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;padding:1.2rem var(--pad);background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:64px;z-index:30}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;border:1px solid var(--rule);text-decoration:none;font-weight:600;font-size:.92rem;transition:background-color .2s,border-color .2s}
+.svc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(1.5rem,5vw,4.5rem);padding:clamp(3.5rem,8vw,6rem) var(--pad);border-bottom:1px solid var(--rule);scroll-margin-top:130px}
+.svc:nth-of-type(even){background:#fff}
+.svc .num{font-family:var(--f-disp);font-weight:900;font-size:1.6rem;color:var(--bright)}
+.svc h2{font-family:var(--f-disp);font-weight:900;font-size:clamp(2.6rem,5vw,5rem);overflow-wrap:anywhere;line-height:.88;text-transform:uppercase;margin:.3rem 0 1rem}
+.svc p{max-width:44ch}
+.svc p+p{margin-top:.9rem}
+.svc .ask{margin-top:1.6rem}
+.nw{white-space:nowrap}
+.svc .ask a{font-family:var(--f-disp);font-weight:800;font-size:1.5rem;letter-spacing:.02em}
+.svc-photos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.6rem;align-content:start}
+.svc-photos figure{grid-column:span 3}
+.svc-photos figure.wide{grid-column:span 6}
+.svc-photos figure.third{grid-column:span 2}
+.svc-photos img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.svc-photos figure.wide img{aspect-ratio:16/9}
+.svc-photos figcaption{font-size:.85rem;color:var(--steel);padding-top:.35rem}
+.svc-text-only{border-left:4px solid var(--blue);padding:1.4rem 1.6rem;background:var(--paper);align-self:start}
+.svc-text-only p{max-width:48ch}
+
+/* ---------- hover (fine pointers only) ---------- */
+@media (hover:hover) and (pointer:fine){
+  .work figure:hover img{transform:scale(1.04)}
+  .link-line:hover{background-size:100% 2px}
+  .link-line:hover .arr,.row:hover .arr{transform:translateX(6px)}
+  .row:hover h3{color:var(--blue)}
+  .call:hover b{background:var(--bright)}
+  .nav .tel:hover{background:var(--bright)}
+  .contact .bignum:hover{background-size:100% 6px}
+  .jump a:hover{border-color:var(--ink);background:var(--paper)}
+  .nav ul a:hover{box-shadow:inset 0 -3px 0 var(--rule)}
+  .foot li a:hover{color:#fff}
+}
+
+/* ---------- tablet ---------- */
+@media (max-width:1024px){
+  .steps ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps li:nth-child(even){margin-top:0}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- mobile ---------- */
+@media (max-width:767px){
+  body{font-size:16.5px}
+  .nav{gap:.6rem;padding:.35rem 1rem;min-height:60px}
+  .nav ul{display:none}
+  .brand img{width:58px}
+  .brand span{font-size:1.1rem}
+  .nav .tel{margin-left:auto;font-size:1.15rem;padding:0 .8rem}
+  .nav .tel .t-long{display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-slab{gap:1.25rem;padding-top:1.6rem}
+  .wordmark{font-size:min(34vw,11rem)}
+  .contact .bignum{font-size:min(15.5vw,4.4rem)}
+  .call{width:100%}
+  .hero-index{grid-template-columns:1fr 1fr;gap:.6rem 1rem}
+  .hero-photo{aspect-ratio:4/3.4}
+  .intro{grid-template-columns:1fr}
+  .side-label{display:none}
+  .work{grid-template-columns:1fr 1fr}
+  .work figure{grid-column:auto!important;grid-row:auto!important}
+  .w-a,.w-h{grid-column:1/3!important}
+  .w-a img{aspect-ratio:1/1;height:auto}
+  .w-g{grid-column:1/3!important}
+  .steps ol{grid-template-columns:1fr 1fr}
+  .slab-blue{grid-template-columns:1fr}
+  .pump-photos{min-height:420px}
+  .row{grid-template-columns:2.6rem minmax(0,1fr) auto}
+  .row p{grid-column:2/3}
+  .row .arr{grid-row:1;grid-column:3}
+  .contact{grid-template-columns:1fr}
+  .map{min-height:320px}
+  .contact dl{grid-template-columns:1fr;gap:0}
+  .contact dt{margin-top:.6rem}
+  .foot-grid{grid-template-columns:1fr}
+  .page-head{grid-template-columns:1fr}
+  .jump{top:60px;flex-wrap:nowrap;overflow-x:auto;padding:.7rem 1rem}
+  .jump a{white-space:nowrap}
+  .svc{grid-template-columns:1fr}
+  .svc .ask a{font-size:1.3rem}
+}
+@media (max-width:360px){
+  .brand span{display:none}
+  .call span{font-size:1.65rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+}
+
+.map-link{position:absolute;left:0;bottom:0;z-index:2;display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;background:var(--ink);color:#fff;font-weight:600;font-size:.92rem;text-decoration:none}
+@media (hover:hover) and (pointer:fine){.map-link:hover{background:var(--blue)}}
+.contact-copy{min-width:0}
+.contact dd{min-width:0}
+.contact dd a{min-width:0;overflow-wrap:anywhere}
+@media (max-width:767px){.contact .bignum{font-size:min(14vw,4.4rem)}}
