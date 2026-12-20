@@ -1,0 +1,327 @@
+/* Eclectic Flare · Ambassador Café — concept by Websmith.
+   Design for this business only: the logo's slate-black and flame, the café's weekly-flyer blue,
+   the chalkboard's white and chalk blue. Anton (poster/chalkboard caps) + Karla (counter talk). */
+
+:root{
+  --char:#141414;      /* logo slate */
+  --char-2:#1c1b19;    /* chalkboard */
+  --bone:#f3efe6;      /* text on dark */
+  --paper:#faf8f3;     /* flat light */
+  --ink:#171512;
+  --muted:#575148;
+  --ember:#e86a1c;     /* logo flame */
+  --gold:#ecc65e;      /* logo lettering */
+  --flyer:#1b33d8;     /* their weekly menu flyers */
+  --chalk:#93cdea;     /* chalk-blue prices on the board */
+  --rule:rgba(23,21,18,.16);
+  --focus:var(--flyer);
+  --pad:clamp(1.25rem,4.5vw,4.5rem);
+  --display:'Anton',Impact,'Arial Narrow',sans-serif;
+  --text:'Karla',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+html{scroll-padding-top:5rem}
+body{font-family:var(--text);font-size:1.0625rem;line-height:1.55;color:var(--ink);background:var(--paper);overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+.top,.hero,.c-hero,.daily,.season,.foot{--focus:var(--gold)}
+.cater-band,.col-taco,.dishes{--focus:var(--char)}
+.skip{background:var(--gold);color:var(--char);padding:.7rem 1rem;font-weight:700}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap;
+  padding:.55rem var(--pad);background:var(--char);color:var(--bone);border-bottom:1px solid rgba(243,239,230,.08)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;min-height:44px;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand span{font-family:var(--display);font-size:1.35rem;text-transform:uppercase;letter-spacing:.02em}
+.menu{display:flex;gap:.25rem}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 .85rem;text-decoration:none;font-weight:700;font-size:1rem;
+  background-image:linear-gradient(var(--ember),var(--ember));background-size:0 3px;background-position:.85rem calc(100% - 8px);background-repeat:no-repeat;
+  transition:background-size .22s var(--motion-ease-out)}
+.menu a[aria-current="page"]{background-size:calc(100% - 1.7rem) 3px}
+.top-call{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 1.1rem;background:var(--ember);color:var(--char);
+  text-decoration:none;font-weight:700;border-radius:3px;transition:background-color .2s}
+.top-call .lbl{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:1.1rem;letter-spacing:.03em}
+
+/* ---------- home hero: name + this week's board ---------- */
+.hero{background:var(--char);color:var(--bone);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2.2vw,2.5rem);
+  padding:clamp(1.5rem,4vw,3.5rem) var(--pad) clamp(3.5rem,7vw,6.5rem)}
+.wordmark{grid-column:1/-1;font-size:clamp(4.4rem,15.6vw,17rem);line-height:.86;color:var(--bone);margin-left:-.04em;white-space:nowrap}
+.br-m{display:none}
+.hero .hero-copy{grid-column:1/7;grid-row:2;margin-top:clamp(1.5rem,3vw,2.75rem);max-width:34rem}
+.lede{font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.38;font-weight:500}
+.lede strong{font-weight:700;color:var(--gold)}
+.aside{margin-top:1rem;color:rgba(243,239,230,.78)}
+.hero-call{grid-column:1/7;grid-row:3;margin-top:2.25rem;align-self:start}
+.call-big{display:inline-flex;flex-direction:column;text-decoration:none;border-top:3px solid var(--ember);padding-top:.8rem;min-height:44px}
+.call-k{font-size:1rem;font-weight:700;color:rgba(243,239,230,.85)}
+.call-n{font-family:var(--display);font-size:clamp(2.7rem,6.2vw,5.6rem);line-height:1;color:var(--ember);letter-spacing:.01em;
+  background-image:linear-gradient(var(--ember),var(--ember));background-size:0 4px;background-position:0 100%;background-repeat:no-repeat;padding-bottom:.12em;
+  transition:background-size .25s var(--motion-ease-out)}
+
+.board{grid-column:7/13;grid-row:2/5;position:relative;z-index:2;align-self:start;
+  margin-top:calc(-1 * clamp(1.5rem,3.4vw,3.8rem));background:var(--flyer);color:#fff;
+  padding:clamp(1.5rem,2.6vw,2.4rem) clamp(1.4rem,2.6vw,2.6rem) clamp(1.4rem,2.2vw,2rem);
+  box-shadow:0 2.2rem 4rem -1.6rem rgba(0,0,0,.75);transform:rotate(-1.4deg)}
+.board::before{content:"";position:absolute;top:-11px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;
+  background:var(--ember);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.board-head{text-align:center;padding-bottom:1.1rem}
+.board-cafe{font-style:italic;font-size:1.55rem;font-weight:500;line-height:1.1}
+.board h2{font-size:clamp(1.9rem,3vw,2.6rem);margin-top:.35rem}
+.board-week{margin-top:.6rem;text-decoration:underline;text-underline-offset:.28em;font-weight:700}
+.days{list-style:none}
+.days li{display:grid;grid-template-columns:3.6rem 1fr;gap:.9rem;padding:.75rem 0;border-top:1px solid rgba(255,255,255,.28)}
+.days b{font-family:var(--display);font-weight:400;font-size:1.35rem;text-transform:uppercase;color:var(--gold);line-height:1.2}
+.days span{font-size:1.0625rem;line-height:1.42}
+.board-foot{border-top:2px solid rgba(255,255,255,.6);padding-top:.9rem;font-size:1rem;line-height:1.45}
+.board-src{margin-top:.7rem;font-size:1rem;color:rgba(255,255,255,.85)}
+.board-src a{text-underline-offset:.2em;display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- marquee of real dishes ---------- */
+.dishes{background:var(--ember);color:var(--char);font-family:var(--display);text-transform:uppercase;font-size:clamp(1.6rem,3vw,2.6rem);padding:.8rem 0;line-height:1.1}
+.dishes span{display:inline-flex;align-items:center;padding-right:0}
+.dishes i{display:inline-block;width:.55em;height:.55em;border:.12em solid var(--char);border-radius:50%;margin:0 .9em}
+
+/* ---------- statement in their words ---------- */
+.said{padding:clamp(4.5rem,11vw,10rem) var(--pad);background:var(--paper)}
+.said-text{font-size:clamp(1.55rem,3.5vw,3.2rem);line-height:1.18;font-weight:500;max-width:21em;margin-left:clamp(0rem,14vw,16rem);letter-spacing:-.01em}
+
+/* ---------- daily board ---------- */
+.daily{background:var(--char-2);color:var(--bone);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}
+.daily-photo{position:relative;margin:0}
+.daily-photo img{width:100%;height:auto;aspect-ratio:1600/1497}
+.daily-photo figcaption{padding:.7rem var(--pad) 0;font-size:1rem;color:rgba(243,239,230,.75)}
+.daily-text{padding:clamp(3rem,6vw,5.5rem) var(--pad) clamp(3rem,6vw,5rem) clamp(1.5rem,4vw,4rem)}
+.daily h2{font-size:clamp(3.6rem,8vw,8rem);color:var(--bone)}
+.daily-intro{margin-top:1.1rem;max-width:28rem;color:rgba(243,239,230,.85)}
+.ledger{margin-top:2rem;display:grid;gap:1.6rem}
+.grp h3{font-size:1.45rem;color:var(--bone);margin-bottom:.35rem;letter-spacing:.02em}
+.grp dl div{display:flex;align-items:baseline;gap:.6rem;padding:.28rem 0}
+.grp dt{flex:1;display:flex;align-items:baseline;gap:.6rem;color:rgba(243,239,230,.92)}
+.grp dt::after{content:"";flex:1;border-bottom:2px dotted rgba(147,205,234,.4);transform:translateY(-.25em)}
+.grp dd{font-family:var(--display);font-size:1.4rem;color:var(--chalk);font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right}
+.fine{margin-top:1.8rem;font-size:1rem;color:rgba(243,239,230,.7)}
+
+/* ---------- the week ---------- */
+.week{padding:clamp(4.5rem,9vw,8rem) var(--pad);background:var(--paper)}
+.week-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:2rem;align-items:end;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.week h2{font-size:clamp(3rem,7.4vw,7.2rem);color:var(--ink)}
+.week-head p{color:var(--muted);max-width:24rem;padding-bottom:.4rem}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:3px solid var(--ink)}
+.col{padding:1.3rem 1.1rem 1.6rem;border-left:1px solid var(--rule)}
+.col:first-child{border-left:0;padding-left:0}
+.col h3{font-size:1.75rem;margin-bottom:.9rem}
+.col ul{list-style:none}
+.col li{padding:.55rem 0;border-top:1px solid var(--rule);font-size:1rem;line-height:1.42}
+.col-taco{background:var(--ember);color:var(--char);margin-top:-3px;border-top:3px solid var(--char)}
+.col-taco .taco{font-family:var(--display);text-transform:uppercase;font-size:clamp(2rem,3.2vw,3rem);line-height:.95;margin-bottom:1rem}
+.col-taco li{border-color:rgba(20,20,20,.25)}
+
+/* ---------- catering band ---------- */
+.cater-band{position:relative;overflow:hidden;background:var(--ember);color:var(--char);padding:clamp(4.5rem,10vw,9rem) var(--pad)}
+.cater-band h2{font-size:clamp(2.9rem,8.2vw,8.6rem);line-height:.9;max-width:9.5em;position:relative;z-index:1}
+.ring{position:absolute;right:clamp(-6rem,-4vw,-2rem);top:clamp(2rem,6vw,5rem);width:clamp(180px,30vw,440px);height:auto;border-radius:50%;
+  box-shadow:0 1.5rem 3rem -1rem rgba(0,0,0,.45)}
+.cater-copy{position:relative;z-index:1;margin-top:2rem;max-width:36rem;margin-left:clamp(0rem,22vw,22rem)}
+.cater-copy p{font-size:1.15rem;font-weight:500}
+.cater-links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.6rem;margin-top:1.4rem}
+.btn-dark,.btn-flame{display:inline-flex;align-items:center;min-height:52px;padding:0 1.4rem;text-decoration:none;font-weight:700;border-radius:3px;
+  transition:transform .2s var(--motion-ease-out),background-color .2s}
+.btn-dark{background:var(--char);color:var(--bone)}
+.btn-flame{background:var(--ember);color:var(--char)}
+.txt{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-weight:700;text-underline-offset:.22em;text-decoration-thickness:2px}
+.arrow span{display:inline-block;transition:transform .2s var(--motion-ease-out)}
+
+/* ---------- find us ---------- */
+.find{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,4vw,4rem);padding:clamp(4.5rem,9vw,8rem) var(--pad);background:var(--paper)}
+.find h2{font-size:clamp(3rem,6.5vw,6.2rem)}
+.find address{font-style:normal;margin-top:1.4rem;font-size:1.1rem;line-height:1.5}
+.addr-big{display:block;font-family:var(--display);text-transform:uppercase;font-size:clamp(1.9rem,3.2vw,2.8rem);line-height:1.05;margin-bottom:.35rem}
+.facts{margin:1.8rem 0 1rem;border-top:3px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:6rem 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-family:var(--display);text-transform:uppercase;font-size:1.05rem;letter-spacing:.03em;padding-top:.1rem}
+.facts dd a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin:-.6rem 0;overflow-wrap:anywhere}
+.find-map{min-height:420px;background:#e6e2d9}
+.find-map iframe{display:block;width:100%;height:100%;min-height:420px;border:0}
+
+/* ---------- footer ---------- */
+.foot{background:var(--char);color:var(--bone);padding:clamp(3.5rem,7vw,5.5rem) var(--pad) 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr .8fr;gap:2rem}
+.foot-brand img{width:96px;height:96px;border-radius:50%;margin-bottom:1rem}
+.foot h2{font-size:1.15rem;color:var(--gold);letter-spacing:.06em;margin-bottom:.7rem}
+.foot p{font-size:1rem;line-height:1.7}
+.foot-grid a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-underline-offset:.2em;overflow-wrap:anywhere}
+.foot-grid p{line-height:1.5}
+.concept{margin-top:3rem;padding-top:1.3rem;border-top:1px solid rgba(243,239,230,.16);font-size:.9375rem;color:rgba(243,239,230,.7)}
+
+/* ---------- catering page ---------- */
+.c-hero{background:var(--char);color:var(--bone);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2.2vw,2.5rem);
+  padding:clamp(1.5rem,4vw,3.5rem) var(--pad) clamp(3.5rem,7vw,6rem)}
+.c-hero .wordmark{font-size:clamp(4.4rem,21vw,21rem);white-space:normal}
+.c-hero .hero-copy{grid-column:1/8;margin-top:clamp(1.5rem,3vw,2.5rem)}
+.c-hero .lede{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:clamp(2rem,4.2vw,3.9rem);line-height:.98;color:var(--ember)}
+.c-hero .aside{max-width:32rem;font-size:1.1rem}
+.c-contact{grid-column:8/13;align-self:end;display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.c-contact .call-n{font-size:clamp(2.5rem,4.6vw,4.4rem)}
+.mail-big{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:1.1rem;text-underline-offset:.22em;overflow-wrap:anywhere}
+
+.c-intro{padding:clamp(4rem,9vw,8rem) var(--pad)}
+.c-intro p{font-size:clamp(1.5rem,3.2vw,2.9rem);line-height:1.2;font-weight:500;max-width:22em;margin-left:clamp(0rem,14vw,16rem);letter-spacing:-.01em}
+
+.kitchen{padding:0 var(--pad) clamp(4.5rem,9vw,8rem)}
+.k-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:2rem;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:1.5rem}
+.k-head h2{font-size:clamp(3rem,7.4vw,7.2rem)}
+.k-head p{color:var(--muted);padding-bottom:.4rem}
+.k-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,5vw,5rem)}
+.k-group{display:grid;grid-template-columns:auto 1fr;column-gap:1.2rem;padding:2.2rem 0;border-bottom:1px solid var(--rule)}
+.k-num{font-family:var(--display);font-size:clamp(2.6rem,4vw,3.6rem);line-height:.9;color:var(--ember);grid-row:1/3}
+.k-group h3{font-size:clamp(1.8rem,2.6vw,2.4rem);margin-bottom:.9rem}
+.k-group ul{list-style:none;grid-column:2}
+.k-group li{padding:.6rem 0;border-top:1px solid var(--rule);display:grid;gap:.1rem}
+.k-group li b{font-size:1.1rem}
+.k-group li span{color:var(--muted);font-size:1rem;line-height:1.45}
+.k-plant{background:var(--flyer);color:#fff;padding:2.2rem 1.6rem;margin-top:2rem;border-bottom:0;--focus:var(--gold)}
+.k-plant .k-num{color:var(--gold)}
+.k-plant li{border-color:rgba(255,255,255,.3)}
+.k-plant li span{color:rgba(255,255,255,.85)}
+.k-plant{grid-column:1/-1}
+.k-plant ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2rem}
+
+.season{background:var(--char-2);color:var(--bone);padding:clamp(4.5rem,9vw,8rem) var(--pad)}
+.season-inner{max-width:48rem;margin-left:clamp(0rem,22vw,24rem)}
+.season h2{font-size:clamp(3rem,7vw,6.8rem);color:var(--gold)}
+.season p{margin-top:1.2rem;font-size:1.15rem;color:rgba(243,239,230,.88)}
+
+.book{padding:clamp(4.5rem,9vw,8rem) var(--pad)}
+.book h2{font-size:clamp(3rem,7vw,6.6rem)}
+.steps{list-style:none;counter-reset:s;margin-top:2rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;border-top:3px solid var(--ink)}
+.steps li{counter-increment:s;padding-top:1.2rem;font-size:1.0625rem}
+.steps li::before{content:"0" counter(s);display:block;font-family:var(--display);font-size:3rem;line-height:1;color:var(--ember);margin-bottom:.6rem}
+.steps b{display:block;font-size:1.15rem}
+.book-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;margin-top:2.5rem}
+
+/* ---------- hover only where there is a real pointer ---------- */
+@media (hover:hover) and (pointer:fine){
+  .menu a:hover{background-size:calc(100% - 1.7rem) 3px}
+  .top-call:hover{background:var(--gold)}
+  .call-big:hover .call-n{background-size:100% 4px}
+  .btn-dark:hover,.btn-flame:hover{transform:translateY(-2px)}
+  .arrow:hover span{transform:translateX(5px)}
+  .txt:hover,.foot-grid a:hover{text-decoration-thickness:3px}
+}
+
+/* ---------- tablet ---------- */
+@media (max-width:1023px){
+  .hero .hero-copy,.hero-call{grid-column:1/-1}
+  .hero-call{grid-row:3}
+  .board{grid-column:1/-1;grid-row:4;margin-top:2.75rem;transform:none;max-width:40rem}
+  .daily{grid-template-columns:1fr}
+  .daily-photo img{height:auto}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .col{border-left:0;padding-left:0;padding-right:1.2rem}
+  .col-taco{grid-column:1/-1;padding:1.4rem 1.2rem;margin-top:0;order:-1}
+  .find{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .c-hero .hero-copy,.c-contact{grid-column:1/-1}
+  .k-groups{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:0}
+  .steps li{border-bottom:1px solid var(--rule);padding:1.2rem 0}
+}
+
+/* ---------- phone ---------- */
+@media (max-width:639px){
+  body{font-size:1rem}
+  .top{padding:.45rem 1rem;gap:.2rem .5rem}
+  .brand span{font-size:1.15rem}
+  .brand img{width:40px;height:40px}
+  .top-call{padding:0 .9rem}
+  .top-call .num{display:none}
+  .menu{order:3;width:100%;margin-left:-.85rem}
+  .wordmark{font-size:clamp(3.6rem,21vw,7rem);white-space:normal}
+  .br-m{display:inline}
+  .c-hero .wordmark{font-size:clamp(3.4rem,22vw,7.5rem)}
+  .hero .hero-copy{margin-top:1.1rem}
+  .lede{font-size:1.15rem}
+  .aside{margin-top:.6rem}
+  .hero-call{margin-top:1.4rem}
+  .call-big{display:flex;background:var(--ember);color:var(--char);border:0;padding:.75rem 1rem;border-radius:3px}
+  .call-big .call-k{color:var(--char)}
+  .call-big .call-n{color:var(--char);font-size:2.4rem}
+  .board{padding:1.4rem 1.1rem 1.2rem}
+  .days li{grid-template-columns:2.9rem 1fr;gap:.6rem}
+  .said-text,.c-intro p{margin-left:0}
+  .week-head,.k-head{grid-template-columns:1fr;gap:1rem}
+  .cols{grid-template-columns:1fr}
+  .cater-band{padding-top:12.5rem}
+  .ring{width:170px;right:-30px;top:1.6rem}
+  .cater-copy{margin-left:0}
+  .facts div{grid-template-columns:4.8rem 1fr}
+  .find-map,.find-map iframe{min-height:320px}
+  .foot-grid{grid-template-columns:1fr}
+  .k-group{grid-template-columns:1fr}
+  .k-num{grid-row:auto;margin-bottom:.4rem}
+  .k-group ul{grid-column:1}
+  .k-plant{padding:1.8rem 1.2rem}
+  .k-plant ul{grid-template-columns:1fr}
+  .season-inner{margin-left:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+}
+
+/* ======================================================================
+   Round 2 (Fannan fixes) — kept together so each change is traceable.
+   ====================================================================== */
+/* fix 7: flyer text crisp under the tilt */
+.board{transform:rotate(-.8deg);backface-visibility:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.days span{font-size:1.125rem}
+/* fix 5: board title, two even lines that don't touch */
+.board h2{line-height:1.02}
+/* fix 6: where + when under the number (desktop fills the space beside the board) */
+.where{margin-top:clamp(1.4rem,2.4vw,2.2rem);max-width:32rem;font-size:.95rem;font-weight:700;letter-spacing:.01em;color:var(--bone);
+  border-left:3px solid var(--ember);padding:.2rem 0 .2rem .9rem;line-height:1.5}
+/* fix 1: the ring logo now uses the 658 px export; no scale beyond its width */
+.ring{width:clamp(180px,30vw,440px);aspect-ratio:1}
+/* fix 11/12: catering hero */
+.c-hero .wordmark{font-size:calc((100vw - 2 * var(--pad)) / 3.47);white-space:nowrap}
+.c-hero .aside{font-size:1.125rem;color:var(--bone)}
+/* fix 10: tamales as a ruled ledger with the flame logo, tighter band */
+.season{padding:clamp(4rem,8vw,7rem) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(1.5rem,4vw,4rem)}
+.season-inner{max-width:44rem}
+.tam-ledger{list-style:none;margin-top:1.6rem;border-top:2px solid var(--gold)}
+.tam-ledger li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 1.5rem;padding:.85rem 0;border-bottom:1px solid rgba(236,198,94,.3)}
+.tam-ledger b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.35rem,2.2vw,1.8rem);letter-spacing:.02em;color:var(--bone)}
+.tam-ledger span{font-size:1.125rem;color:rgba(243,239,230,.9)}
+.tam-logo{width:120px;height:120px;border-radius:50%;box-shadow:0 1rem 2rem -.8rem rgba(0,0,0,.6)}
+
+@media (max-width:1023px){
+  .where{display:none}
+  .board{transform:none}
+}
+@media (max-width:639px){
+  /* fix 3: ECLECTIC spans the content box; lines get a small gap */
+  .hero .wordmark{font-size:calc((100vw - 2 * var(--pad)) / 3.36);line-height:.94;white-space:normal}
+  /* fix 4: the board starts inside screen one (rows visible from the first frame, no fade) */
+  .hero{padding-top:1rem}
+  .hero .lede{font-size:1.05rem;line-height:1.32}
+  .hero .aside{display:none}
+  .hero .hero-copy{margin-top:.7rem}
+  .hero-call{margin-top:.9rem}
+  .call-big{padding:.6rem 1rem}
+  .call-big .call-n{font-size:2.15rem}
+  .board{margin-top:2rem;padding-top:1.2rem}
+  .board-cafe{font-size:1.3rem}
+  .board-head{padding-bottom:.7rem}
+  .board-week{margin-top:.4rem}
+  .days li{padding:.5rem 0}
+  .days span{font-size:1rem}
+  /* fix 5 */
+  .board h2{font-size:clamp(1.6rem,7.4vw,2.6rem)}
+  /* fix 11 on phones: keep it inside the box */
+  .c-hero .wordmark{font-size:calc((100vw - 2 * var(--pad)) / 3.47)}
+  /* fix 10 on phones */
+  .season{grid-template-columns:1fr}
+  .tam-logo{width:96px;height:96px;margin-top:1.8rem;order:2}
+}
