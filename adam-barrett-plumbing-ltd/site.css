@@ -1,0 +1,264 @@
+/* Adam Barrett Plumbing, Heating & Gas Ltd: site design (unique to this business)
+   Palette from the vans (slate/denim blue with white lettering) and the copper pipework in Adam's photos.
+   Type: Oswald (condensed, van-lettering energy) + Source Sans 3. Archetype A11 call-led ledger. */
+:root{
+  --paper:#f4f6f8;      /* cool white */
+  --ink:#14202e;        /* near-black navy */
+  --muted:#4a5868;
+  --van:#4c6c90;        /* van body blue */
+  --van-d:#1c2e45;      /* dark section */
+  --copper:#b2622f;     /* pipe copper (large text / fills) */
+  --copper-d:#9a4f22;   /* copper for small text on white, 5.6:1 */
+  --line:#d3dae2;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gut:clamp(1.1rem,4vw,3.5rem);
+}
+html{scroll-behavior:auto}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:hidden}
+img{height:auto}
+a{color:inherit}
+h1,h2,h3,.bignum,.brand-name,.foot-name,.rec-num,.marquee{font-family:Oswald,"Arial Narrow",sans-serif}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px;border-radius:2px}
+.skip{background:var(--ink);color:#fff;padding:.7rem 1rem}
+
+/* ---------- header ---------- */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1.5rem;padding:.7rem var(--gut);background:rgba(244,246,248,.97);border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-direction:column;text-decoration:none;line-height:1.05;min-height:44px;justify-content:center}
+.brand-name{font-weight:600;font-size:1.45rem;text-transform:uppercase;letter-spacing:.01em;color:var(--van-d)}
+.brand-sub{font-size:.88rem;color:var(--muted)}
+.menu{display:flex;gap:.3rem;margin-left:auto}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;text-decoration:none;font-weight:600;font-size:1rem;position:relative}
+.menu a::after{content:"";position:absolute;left:.75rem;right:.75rem;bottom:9px;height:2px;background:var(--copper);transform:scaleX(0);transform-origin:0 50%;transition:transform .22s var(--ease)}
+.menu a[aria-current="page"]::after{transform:scaleX(1)}
+.nav-call{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:0 1.1rem;background:var(--copper);color:#fff;text-decoration:none;font:600 1.1rem Oswald,sans-serif;letter-spacing:.02em;border-radius:3px;transition:background .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .menu a:hover::after{transform:scaleX(1)}
+  .nav-call:hover{background:var(--copper-d)}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(1rem,1.6vw,1.5rem) 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4.5rem);padding:0 var(--gut);align-items:start}
+.hero-h1{font-weight:600;text-transform:uppercase;font-size:clamp(2.4rem,6.6vw,6.8rem);line-height:1.02;color:var(--van);letter-spacing:.005em;padding-bottom:.08em}
+.num-row{padding:0 var(--gut);margin-top:clamp(.9rem,1.2vw,1.1rem);position:relative;z-index:0}
+.hero-label{font-size:1.1rem;font-weight:600;color:var(--copper-d)}
+.bignum{display:block;text-decoration:none;color:var(--van-d);font-weight:700;font-size:clamp(3.6rem,15.4vw,16rem);line-height:.86;letter-spacing:-.01em;margin:.4rem 0 0;white-space:nowrap}
+.bignum{min-height:48px}
+.bignum span{display:inline-block;transition:transform .25s var(--ease)}
+.hero-copy p{max-width:34rem;margin-top:1.1rem;color:var(--muted);font-size:1.15rem}
+/* fix 3: only "Plumbing," is the char wordmark; "Heating & Gas" fades in with the hero copy */
+.hero-h1 .h1-a,.hero-h1 .h1-b{display:block}
+.call-btn{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.2rem;min-height:52px;padding:0 1.5rem;background:var(--van-d);color:#fff;text-decoration:none;font:600 1.2rem Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em;border-radius:3px;transition:background .2s var(--ease)}
+.call-btn span{transition:transform .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .bignum:hover span:last-child{transform:translateX(.05em)}
+  .bignum:hover{color:var(--copper)}
+  .call-btn:hover{background:var(--van)}
+  .call-btn:hover span{transform:translateX(4px)}
+}
+
+/* the ledger: services from the van livery */
+.ledger{list-style:none;border-top:3px solid var(--van-d);margin-top:.4rem}
+.ledger li{border-bottom:1px solid var(--line)}
+.ledger a{display:grid;grid-template-columns:2.6rem 1fr auto;align-items:center;min-height:56px;padding:.55rem .25rem;text-decoration:none;position:relative;isolation:isolate}
+.ledger a::before{content:"";position:absolute;inset:0;background:var(--van);transform:scaleY(0);transform-origin:50% 100%;transition:transform .22s var(--ease);z-index:-1}
+.ledger .n{font:500 .95rem Oswald,sans-serif;color:var(--copper-d)}
+.ledger .t{font:500 clamp(1.15rem,1.7vw,1.5rem)/1.2 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.ledger .a{font-size:1.3rem;transition:transform .2s var(--ease)}
+.ledger-foot{padding:.9rem .25rem;font-size:.98rem;color:var(--muted)}
+@media (min-width:1001px){ .ledger a{min-height:50px;padding:.4rem .25rem} .ledger-foot{padding:.7rem .25rem} }
+@media (hover:hover) and (pointer:fine){
+  .ledger a:hover{color:#fff}
+  .ledger a:hover::before{transform:scaleY(1)}
+  .ledger a:hover .n{color:#f1c9a9}
+  .ledger a:hover .a{transform:translateX(6px)}
+}
+
+/* van band rises into the bottom of the hero (Caeli Energie technique) */
+.van-band{margin-top:-1.6vw;position:relative;z-index:1}
+.van-clip{overflow:hidden;aspect-ratio:1600/496;background:var(--van)}
+.van-clip img{width:100%;height:100%;object-fit:cover}
+.van-band figcaption{position:absolute;left:var(--gut);bottom:.8rem;background:var(--paper);padding:.3rem .7rem;font-size:.95rem;color:var(--ink)}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--van);color:#fff;padding:1rem 0}
+.marquee span{font-weight:500;font-size:clamp(1.3rem,2.4vw,2rem);text-transform:uppercase;letter-spacing:.02em;padding-right:.4em}
+
+/* ---------- Adam's words ---------- */
+.said{background:var(--van-d);color:#fff;padding:clamp(4rem,9vw,8rem) var(--gut);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:2rem}
+.said-h{font:500 1.05rem/1.4 "Source Sans 3",sans-serif;color:#c9d5e2;border-top:2px solid var(--copper);padding-top:.8rem;align-self:start}
+.said-q{font:500 clamp(1.8rem,3.9vw,3.6rem)/1.12 Oswald,sans-serif;text-transform:none;letter-spacing:.003em}
+
+/* ---------- pinned stages (desktop), stacked on mobile by the engine ---------- */
+.stages{background:var(--paper)}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(1.5rem,4vh,3rem) var(--gut)}
+.stage figure{height:min(78svh,760px);aspect-ratio:3/4;justify-self:end;overflow:hidden;max-width:100%}
+.stage img{width:100%;height:100%;object-fit:cover}
+.stage-t{max-width:34rem;position:relative;isolation:isolate}
+.stage{overflow:hidden}
+.stage-t::before{content:attr(data-n);position:absolute;z-index:-1;right:clamp(-9rem,-8vw,-3rem);top:50%;transform:translateY(-50%);font:700 clamp(12rem,19vw,18rem)/.8 Oswald,sans-serif;color:var(--copper);opacity:.2;letter-spacing:-.02em;pointer-events:none}
+.stage .num{font:600 1.1rem Oswald,sans-serif;color:var(--copper-d)}
+.stage h2{font-weight:600;font-size:clamp(2.4rem,5.5vw,5.6rem);line-height:1;text-transform:uppercase;color:var(--van-d);margin:.6rem 0 1rem}
+.stage p{font-size:1.15rem;color:var(--muted)}
+.prog{position:absolute;left:var(--gut);right:var(--gut);bottom:1.5rem;height:3px;background:var(--line)}
+.prog i{height:100%;background:var(--copper)}
+
+/* ---------- work: before / after boiler swap ---------- */
+.work{padding:clamp(4rem,8vw,7rem) var(--gut);display:grid;grid-template-columns:minmax(0,4.7fr) minmax(0,7.3fr);gap:clamp(2rem,4vw,4rem);border-top:1px solid var(--line)}
+.work-head h2,.find h2,.baths h2,.contact h2{font-weight:600;font-size:clamp(2.3rem,5vw,4.8rem);line-height:1;text-transform:uppercase;color:var(--van-d)}
+.work-head h2{font-size:clamp(2.6rem,4.4vw,4.2rem)}
+.work-head p,.find-text p,.baths-head p{margin-top:1.2rem;color:var(--muted);max-width:28rem}
+.swap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1rem;align-items:end}
+.swap figure{position:relative;overflow:hidden}
+.swap-a{margin-bottom:12%}
+.swap img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .3s var(--ease)}
+.swap figcaption{position:absolute;top:0;left:0;background:var(--van-d);color:#fff;font:500 1rem Oswald,sans-serif;text-transform:uppercase;padding:.35rem .8rem}
+.swap-b figcaption{background:var(--copper)}
+@media (hover:hover) and (pointer:fine){ .swap figure:hover img,.find-grid figure:hover img,.baths-row figure:hover img{transform:scale(1.03)} }
+
+/* ---------- finding the problem ---------- */
+.find{padding:clamp(4rem,8vw,7rem) var(--gut);background:#e7ecf1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(2rem,4vw,4rem)}
+.find-text{order:2;align-self:center}
+.find-grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:1rem}
+.find-grid figure{overflow:hidden;position:relative}
+.find-grid img{width:100%;height:100%;object-fit:cover;transition:transform .3s var(--ease)}
+.f-thermal{grid-row:span 2}
+.f-stain img,.f-open img{aspect-ratio:4/3}
+.f-thermal img{aspect-ratio:3/4}
+.find-grid figcaption,.baths-row figcaption{position:absolute;left:0;bottom:0;background:var(--paper);font-size:.92rem;padding:.3rem .65rem}
+
+/* ---------- bathrooms ---------- */
+.baths{padding:clamp(4rem,8vw,7rem) 0 clamp(4rem,8vw,7rem) var(--gut);display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr);gap:clamp(2rem,4vw,4rem)}
+.text-link{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-top:1rem;font-weight:700;color:var(--copper-d);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.text-link span{transition:transform .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){ .text-link:hover span{transform:translateX(4px)} }
+.baths-row{display:grid;grid-template-columns:1fr .8fr 1.35fr;gap:1rem;align-items:end}
+.baths-row figure{overflow:hidden}
+.baths-row img{width:100%;object-fit:cover;transition:transform .3s var(--ease)}
+.b1 img{aspect-ratio:3/4}
+/* b1 h = 1.333w; b2 .8w at 3:4 = 80% of b1; b3 1.35w at 13:8 = 62% of b1 */
+.b2 img{aspect-ratio:3/4}
+.b3 img{aspect-ratio:13/8}
+
+.baths h2{font-size:clamp(2.3rem,3.7vw,3.8rem)}
+
+/* ---------- recommend: one flooded copper moment ---------- */
+.recommend{background:var(--copper);color:#fff;padding:clamp(3.5rem,7vw,6rem) var(--gut);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.rec-num{font-weight:700;font-size:clamp(5.5rem,17vw,16rem);line-height:.85;letter-spacing:-.02em}
+.rec-text h2{font-weight:500;font-size:clamp(1.8rem,3.4vw,3.2rem);line-height:1.05;text-transform:uppercase}
+.rec-text p{margin-top:1rem;max-width:30rem;font-size:1.1rem}
+.text-link.light{color:#fff}
+
+/* ---------- contact ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--paper)}
+.contact-in{padding:clamp(4rem,8vw,7rem) var(--gut)}
+.contact-lead{margin-top:1rem;color:var(--muted);max-width:30rem}
+.bignum-2{font-size:clamp(3rem,7.4vw,7.2rem);margin-top:1.2rem;color:var(--copper-d)}
+@media (hover:hover) and (pointer:fine){ .bignum-2:hover{color:var(--van-d)} }
+.facts{margin-top:2.2rem;border-top:3px solid var(--van-d)}
+.facts div{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center;padding:.2rem 0;min-height:52px;border-bottom:1px solid var(--line)}
+.facts dt{font:500 1rem Oswald,sans-serif;text-transform:uppercase;color:var(--van)}
+.facts dd{overflow-wrap:anywhere}
+.facts a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.contact-van{overflow:hidden;min-height:100%}
+.contact-van img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- footer ---------- */
+.foot{background:var(--van-d);color:#dbe4ee;padding:clamp(3rem,6vw,5rem) var(--gut) 1.5rem}
+.foot-grid{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:2rem}
+.foot-name{font-weight:600;font-size:clamp(2.4rem,5vw,4rem);text-transform:uppercase;color:#fff;line-height:1}
+.foot-h{font:500 1rem Oswald,sans-serif;text-transform:uppercase;color:#f0b88f;margin-bottom:.4rem}
+.foot a{display:inline-block;min-height:44px;line-height:44px;text-decoration:underline;text-underline-offset:3px}
+.foot-note{margin-top:3rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.2);font-size:.9rem;color:#b9c6d4}
+
+/* ---------- services page ---------- */
+.svc-hero{padding:clamp(2.5rem,6vw,5rem) var(--gut) clamp(2rem,4vw,3rem);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem;align-items:end;border-bottom:3px solid var(--van-d)}
+.svc-hero h1{font-weight:700;font-size:clamp(3.4rem,10vw,9.5rem);line-height:.9;text-transform:uppercase;color:var(--van-d)}
+.svc-hero p{color:var(--muted);font-size:1.15rem}
+.svc-hero .call-btn{margin-top:1rem}
+.svc-van{display:none}
+.svc-van img{width:100%;aspect-ratio:16/9;max-height:390px;object-fit:cover;display:block}
+.svc-wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(2rem,4vw,4rem);padding:0 var(--gut)}
+.svc-index{position:sticky;top:5.5rem;align-self:start;padding-top:2.5rem;list-style:none}
+.svc-index a{display:flex;gap:.7rem;align-items:center;min-height:44px;text-decoration:none;font:500 1.05rem Oswald,sans-serif;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.svc-index .n{color:var(--copper-d);font-size:.9rem}
+@media (hover:hover) and (pointer:fine){ .svc-index a:hover{color:var(--copper-d)} }
+.svc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(1.5rem,3vw,3rem);padding:clamp(3rem,6vw,5rem) 0;border-bottom:1px solid var(--line);scroll-margin-top:5rem}
+.svc .n{font:600 1rem Oswald,sans-serif;color:var(--copper-d)}
+.svc h2{font-weight:600;font-size:clamp(2rem,4vw,3.6rem);line-height:1;text-transform:uppercase;color:var(--van-d);margin:.5rem 0 1rem}
+.svc p{color:var(--muted);max-width:34rem;margin-bottom:.9rem}
+.svc .svc-call{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 1.1rem;margin-top:.6rem;border:2px solid var(--van-d);text-decoration:none;font:600 1.05rem Oswald,sans-serif;text-transform:uppercase;border-radius:3px;transition:background .2s var(--ease),color .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){ .svc .svc-call:hover{background:var(--van-d);color:#fff} }
+.svc-pics{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-self:start}
+.svc-pics figure{overflow:hidden}
+.svc-pics img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.svc-pics .wide{grid-column:span 2}.svc-pics .wide img{aspect-ratio:4/3}
+.svc-pics.one{grid-template-columns:1fr}
+/* van livery panel (landlord inspections): the vans' own serif lettering on van blue */
+.livery{align-self:start;background:var(--van);color:#fff;padding:2rem 1.5rem 2.6rem;text-align:center;font-family:"Times New Roman",Georgia,serif;position:relative;border-radius:4px}
+.svc .livery p{color:#fff;max-width:none;margin:0}
+.lv-1{font-size:clamp(1.3rem,2vw,1.7rem);text-transform:uppercase;letter-spacing:.02em}
+.lv-2{font-size:clamp(1rem,1.5vw,1.25rem);text-transform:uppercase}
+.lv-3{font-size:1rem;margin-top:.2rem !important}
+.lv-4{margin-top:1.6rem !important;font-size:1.05rem;line-height:1.5}
+.lv-4 mark{background:none;color:#fff;border-bottom:2px solid #f0b88f;padding-bottom:1px}
+.lv-5{margin-top:1.2rem !important;font-size:1rem;line-height:1.4}
+.lv-cap{position:absolute;left:0;bottom:-1.9rem;font:400 .92rem "Source Sans 3",sans-serif;color:var(--muted)}
+.emerg{margin:clamp(3rem,6vw,5rem) var(--gut);background:var(--van-d);color:#fff;padding:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:center}
+.emerg h2{font-weight:600;font-size:clamp(2rem,3.4vw,3.4rem);line-height:1;text-transform:uppercase}
+.emerg p{margin-top:.8rem;color:#c9d5e2}
+.emerg .bignum{color:#fff;font-size:clamp(2.4rem,5.4vw,5rem)}
+@media (hover:hover) and (pointer:fine){ .emerg .bignum:hover{color:#f0b88f} }
+
+/* ---------- tablet / mobile ---------- */
+@media (max-width:1000px){
+  .hero{display:flex;flex-direction:column}
+  .hero-grid{display:contents}
+  .hero-call{order:1;padding:0 var(--gut)}
+  .num-row{order:2;margin-top:1.6rem}
+  .van-band{order:3;margin-top:1.4rem}
+  .ledger{order:4;margin:1.8rem var(--gut) 0}
+  .work,.find,.said,.baths,.contact,.svc-hero,.svc-wrap,.svc{grid-template-columns:1fr}
+  .find-text{order:0}
+  .baths{padding-right:var(--gut)}
+  .svc-index{display:none}
+  .svc-hero{gap:1.2rem}
+  .svc-van{display:block;margin:0 calc(-1 * var(--gut))}
+  .recommend{grid-template-columns:1fr}
+  .contact-van{max-height:70vh}
+}
+@media (max-width:767px){
+  .menu{display:none}
+  .nav{gap:.6rem}
+  .brand-name{font-size:1.2rem}
+  .brand-sub{font-size:.8rem}
+  .nav-call{margin-left:auto;padding:0 .8rem;font-size:1rem}
+  .hero{padding-top:1.4rem}
+  .hero-h1{font-size:clamp(3rem,14vw,4.1rem);line-height:.95}
+  .hero-label{font-size:1rem}
+  .num-row{margin-top:1.2rem}
+  .bignum{font-size:clamp(3rem,19vw,5.4rem);white-space:normal}
+  .hero-copy p{font-size:1.05rem;margin-top:.7rem}
+  .stage-t::before{font-size:7rem;right:0;top:0;transform:none}
+  .call-btn{display:flex;justify-content:center;width:100%;margin-top:1rem}
+  .van-clip{aspect-ratio:16/9}
+  .van-band figcaption{position:static;padding:.6rem var(--gut) 0;background:none}
+  .stage{grid-template-columns:1fr;gap:1.2rem;min-height:0 !important}
+  .stage figure{height:auto;width:100%;justify-self:stretch;aspect-ratio:4/5}
+  .swap{grid-template-columns:1fr 1fr;gap:.6rem}
+  .baths-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.7rem;padding-bottom:.6rem;margin-right:calc(-1 * var(--gut))}
+  .baths-row figure{flex:0 0 76%;scroll-snap-align:start;margin-top:0}
+  .baths-row .b3{flex-basis:88%}
+  .find-grid{gap:.6rem}
+  .facts div{grid-template-columns:1fr;gap:.1rem}
+  .foot-grid{grid-template-columns:1fr}
+  .emerg{grid-template-columns:1fr}
+  .bignum-2,.emerg .bignum{font-size:clamp(2.6rem,14vw,4.4rem)}
+}
+@media (max-width:360px){
+  .brand-sub{display:none}
+  .nav-call span{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important}
+}
