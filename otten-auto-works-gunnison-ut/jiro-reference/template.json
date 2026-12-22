@@ -1,0 +1,21 @@
+{
+  "slug": "local-auto-repair-shop-landing-page-motoriam",
+  "name": "Local Auto Repair Shop Landing Page - Motoriam",
+  "preview_url": "https://jiro.build/preview/template/local-services/local-auto-repair-shop-landing-page-motoriam",
+  "reference_image": "jiro-reference/template.png",
+  "reference_image_mobile": [
+    "jiro-reference/template-mobile-1.webp",
+    "jiro-reference/template-mobile-2.webp"
+  ],
+  "reference_thumbnail": "jiro-reference/template-thumb.webp",
+  "candidates_viewed": [
+    "jiro-reference/candidates/local-auto-repair-shop-landing-page-motoriam.webp",
+    "jiro-reference/candidates/mobile-car-detailing-landing-page-caroxy.webp",
+    "jiro-reference/candidates/fencing-company-website-postline.webp",
+    "jiro-reference/candidates/moving-and-relocation-expert-personal-website-moreno.webp",
+    "jiro-reference/candidates/construction-companies-landing-page-brizon.webp",
+    "jiro-reference/candidates/hvac-and-ac-repair-landing-page-airfix.webp"
+  ],
+  "supplementary": [],
+  "note": "Mobile full-page reference split in two halves (top, bottom) to stay under the 16383 px WebP limit used by the publish optimiser."
+}
