@@ -1,0 +1,17 @@
+{
+  "slug": "local-auto-repair-shop-landing-page-motoriam",
+  "name": "Local Auto Repair Shop Landing Page - Motoriam",
+  "preview_url": "https://jiro.build/preview/template/local-services/local-auto-repair-shop-landing-page-motoriam",
+  "reference_image": "jiro-reference/template.png",
+  "reference_image_note": "template.png = full-page screenshot of the live preview at 1440px. Several sections show blank in it because the template's own reveal hides sections that leave the viewport; template-thumb.webp is the official Jiro thumbnail of the hero.",
+  "thumbnail_image": "jiro-reference/template-thumb.webp",
+  "candidates_viewed": [
+    "jiro-reference/candidates/local-auto-repair-shop-landing-page-motoriam.webp",
+    "jiro-reference/candidates/mobile-car-detailing-landing-page-caroxy.webp",
+    "jiro-reference/candidates/hvac-and-ac-repair-landing-page-airfix.webp",
+    "jiro-reference/candidates/electrician-website-ampwell.webp",
+    "jiro-reference/candidates/moving-and-relocation-expert-personal-website-moreno.webp",
+    "jiro-reference/candidates/driveway-paving-company-website-kerbwell.webp"
+  ],
+  "supplementary": []
+}
