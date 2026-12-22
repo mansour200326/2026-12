@@ -1,0 +1,21 @@
+{
+  "slug": "roofing-and-home-renovation-landing-page-ziroroof",
+  "name": "Roofing and Home Renovation Landing Page - ZiroRoof",
+  "preview_url": "https://jiro.build/preview/template/agency/roofing-and-home-renovation-landing-page-ziroroof",
+  "page_url": "https://jiro.build/templates/agency/roofing-and-home-renovation-landing-page-ziroroof",
+  "reference_image": "jiro-reference/template.jpg",
+  "reference_image_note": "template.jpg = 17 viewport captures of the live preview at 1440x900, scrolled 900px apart and stacked (the template's scroll-driven sections are blank in a plain full-page screenshot). template-thumb.webp = Jiro's own thumbnail.",
+  "reference_thumbnail": "jiro-reference/template-thumb.webp",
+  "candidates_viewed": [
+    "roofing-and-home-renovation-landing-page-ziroroof",
+    "construction-companies-landing-page-brizon",
+    "construction-company-agency-landing-page-konstuck",
+    "solo-plumber-service-dunny",
+    "moving-and-relocation-expert-personal-website-moreno",
+    "landscaping-services-landing-page-greenscape",
+    "fencing-company-website-postline",
+    "hvac-and-ac-repair-landing-page-airfix"
+  ],
+  "candidate_images": "jiro-reference/candidates/<slug>.webp",
+  "supplementary": []
+}
