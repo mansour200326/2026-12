@@ -1,0 +1,18 @@
+{
+  "slug": "solo-plumber-service-dunny",
+  "name": "Solo Plumber Service - Dunny",
+  "preview_url": "https://jiro.build/preview/template/local-services/solo-plumber-service-dunny",
+  "page_url": "https://jiro.build/templates/local-services/solo-plumber-service-dunny",
+  "reference_image": "jiro-reference/template.jpg",
+  "reference_image_first_screen": "jiro-reference/template-first-screen.webp",
+  "reference_note": "Full-page screenshot of the live preview at 1440px (downscaled to 1000px wide). Scroll-driven sections (pinned About headline, Why cards, testimonials) show blank in a static full-page capture; see the thumbnail candidates/solo-plumber-service-dunny-ea217fbd.webp for the hero.",
+  "candidates_viewed": [
+    "solo-plumber-service-dunny (jiro-reference/candidates/solo-plumber-service-dunny-ea217fbd.webp + live preview full page)",
+    "plumber-agency-landing-page-poolish (jiro-reference/candidates/plumber-agency-landing-page-poolish-05975d91.webp)",
+    "moving-and-relocation-expert-personal-website-moreno (jiro-reference/candidates/moving-and-relocation-expert-personal-website-moreno-81699d28.webp + live preview full page)",
+    "hvac-and-ac-repair-landing-page-airfix (jiro-reference/candidates/hvac-and-ac-repair-landing-page-airfix-570c72cb.webp)",
+    "electrician-website-ampwell (jiro-reference/candidates/electrician-website-ampwell-3a26154d.webp)",
+    "roofing-and-home-renovation-landing-page-ziroroof (jiro-reference/candidates/roofing-and-home-renovation-landing-page-ziroroof-667473cb.webp)"
+  ],
+  "supplementary": []
+}
