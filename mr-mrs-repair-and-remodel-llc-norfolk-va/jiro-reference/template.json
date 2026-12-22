@@ -1,0 +1,25 @@
+{
+  "slug": "moving-and-relocation-expert-personal-website-moreno",
+  "name": "Moving And Relocation Expert Personal Website - Moreno",
+  "preview_url": "https://jiro.build/preview/template/professional-services/moving-and-relocation-expert-personal-website-moreno",
+  "reference_image": "jiro-reference/template.jpg",
+  "candidates_viewed": [
+    "jiro-reference/candidates/roofing-and-home-renovation-landing-page-ziroroof.webp",
+    "jiro-reference/candidates/solo-plumber-service-dunny.webp",
+    "jiro-reference/candidates/moving-and-relocation-expert-personal-website-moreno.webp",
+    "jiro-reference/candidates/landscaping-services-landing-page-greenscape.webp",
+    "jiro-reference/candidates/construction-company-agency-landing-page-konstuck.webp",
+    "jiro-reference/candidates/hvac-and-ac-repair-landing-page-airfix.webp"
+  ],
+  "supplementary": [],
+  "reference_image_desktop_parts": [
+    "jiro-reference/template-desktop-part1.webp",
+    "jiro-reference/template-desktop-part2.webp"
+  ],
+  "reference_image_mobile_parts": [
+    "jiro-reference/template-mobile-part1.webp",
+    "jiro-reference/template-mobile-part2.webp",
+    "jiro-reference/template-mobile-part3.webp"
+  ],
+  "reference_note": "Template preview screenshots reused from the falkner-plumbing-st-joseph build (same template, same live preview, captured 2026-12-22). template.jpg = full desktop page scaled to fit the 16000 px WebP limit; full-res parts listed above. Scroll-driven sections look blank in a static full-page capture."
+}
