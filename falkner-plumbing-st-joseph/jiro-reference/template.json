@@ -1,0 +1,25 @@
+{
+  "slug": "moving-and-relocation-expert-personal-website-moreno",
+  "name": "Moving And Relocation Expert Personal Website - Moreno",
+  "preview_url": "https://jiro.build/preview/template/professional-services/moving-and-relocation-expert-personal-website-moreno",
+  "reference_image": "jiro-reference/template.jpg",
+  "candidates_viewed": [
+    "jiro-reference/candidates/solo-plumber-service-dunny.webp",
+    "jiro-reference/candidates/plumber-agency-landing-page-poolish.webp",
+    "jiro-reference/candidates/hvac-and-ac-repair-landing-page-airfix.webp",
+    "jiro-reference/candidates/roofing-and-home-renovation-landing-page-ziroroof.webp",
+    "jiro-reference/candidates/fencing-company-website-postline.webp",
+    "jiro-reference/candidates/moving-and-relocation-expert-personal-website-moreno.webp"
+  ],
+  "supplementary": [],
+  "reference_image_desktop_parts": [
+    "jiro-reference/template-desktop-part1.webp",
+    "jiro-reference/template-desktop-part2.webp"
+  ],
+  "reference_image_mobile_parts": [
+    "jiro-reference/template-mobile-part1.webp",
+    "jiro-reference/template-mobile-part2.webp",
+    "jiro-reference/template-mobile-part3.webp"
+  ],
+  "reference_note": "template.jpg is the full-page desktop shot scaled to 902x16000 (WebP limit 16383 px); full-resolution parts listed above; originals in backups/jiro-raw/falkner-plumbing-st-joseph/reference-fullres/"
+}
