@@ -1,0 +1,21 @@
+{
+  "slug": "moving-and-relocation-expert-personal-website-moreno",
+  "name": "Moving And Relocation Expert Personal Website - Moreno",
+  "preview_url": "https://jiro.build/preview/template/professional-services/moving-and-relocation-expert-personal-website-moreno",
+  "reference_image": "jiro-reference/template.jpg",
+  "candidates_viewed": [
+    "jiro-reference/candidates/moving-and-relocation-expert-personal-website-moreno.webp",
+    "jiro-reference/candidates/construction-company-agency-landing-page-konstuck.webp",
+    "jiro-reference/candidates/fencing-company-website-postline.webp",
+    "jiro-reference/candidates/driveway-paving-company-website-kerbwell.webp",
+    "jiro-reference/candidates/electrician-website-ampwell.webp",
+    "jiro-reference/candidates/carpet-cleaning-service-website-woolbright.webp",
+    "jiro-reference/candidates/pest-control-agency-landing-page-pestguard.webp",
+    "jiro-reference/candidates/landscaping-services-landing-page-greenscape.webp"
+  ],
+  "supplementary": [],
+  "reference_image_desktop_parts": ["jiro-reference/template-desktop-part1.webp", "jiro-reference/template-desktop-part2.webp"],
+  "reference_image_mobile_parts": ["jiro-reference/template-mobile-part1.webp", "jiro-reference/template-mobile-part2.webp", "jiro-reference/template-mobile-part3.webp"],
+  "reference_thumbnail": "jiro-reference/template-thumb.webp",
+  "reference_note": "Full-page live-preview screenshots of the same template, reused from the falkner-plumbing-st-joseph / mr-mrs builds (captured 2026-12-22). Scroll-driven sections look blank in a static full-page capture."
+}
