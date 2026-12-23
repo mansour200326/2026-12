@@ -1,0 +1,25 @@
+{
+  "slug": "solo-plumber-service-dunny",
+  "name": "Solo Plumber Service - Dunny",
+  "preview_url": "https://jiro.build/preview/template/local-services/solo-plumber-service-dunny",
+  "page_url": "https://jiro.build/templates/local-services/solo-plumber-service-dunny",
+  "reference_image": "jiro-reference/template.webp",
+  "reference_note": "Thumbnail from cdn.jiro.build (801x450). The live preview page is behind a Vercel bot check ('Failed to verify your browser', Code 21) for headless Chrome, so no full-page screenshot was possible. Raw template files: backups/jiro-raw/john-jackson-plumbing-nj/template/.",
+  "candidates_viewed": [
+    "solo-plumber-service-dunny",
+    "plumber-agency-landing-page-poolish",
+    "moving-and-relocation-expert-personal-website-moreno",
+    "electrician-website-ampwell",
+    "hvac-and-ac-repair-landing-page-airfix",
+    "fencing-company-website-postline"
+  ],
+  "candidate_images": [
+    "jiro-reference/candidates/solo-plumber-service-dunny.webp",
+    "jiro-reference/candidates/plumber-agency-landing-page-poolish.webp",
+    "jiro-reference/candidates/moving-and-relocation-expert-personal-website-moreno.webp",
+    "jiro-reference/candidates/electrician-website-ampwell.webp",
+    "jiro-reference/candidates/hvac-and-ac-repair-landing-page-airfix.webp",
+    "jiro-reference/candidates/fencing-company-website-postline.webp"
+  ],
+  "supplementary": []
+}
