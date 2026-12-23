@@ -1,0 +1,18 @@
+{
+  "slug": "fencing-company-website-postline",
+  "name": "Fencing Company Website - Postline",
+  "preview_url": "https://jiro.build/preview/template/local-services/fencing-company-website-postline",
+  "page_url": "https://jiro.build/templates/local-services/fencing-company-website-postline",
+  "reference_image": "jiro-reference/template.png",
+  "reference_note": "Live preview is behind a Vercel bot check, so template.png is 12 viewport shots (1440x900, scroll stops) of the untouched raw template files built locally with Vite. template-thumbnail.webp is Jiro's own thumbnail.",
+  "thumbnail_image": "jiro-reference/template-thumbnail.webp",
+  "candidates_viewed": [
+    "fencing-company-website-postline",
+    "fence-installation-repair-company-website-paling",
+    "landscaping-services-landing-page-greenscape",
+    "roofing-and-home-renovation-landing-page-ziroroof",
+    "construction-companies-landing-page-brizon",
+    "driveway-paving-company-website-kerbwell"
+  ],
+  "supplementary": []
+}
